@@ -1,0 +1,26 @@
+{
+  "_note": "SAMPLE DATA. Made-up testimonials, shown only while the site runs on sample internships so the section can be previewed. Real ones go in content/people.json.",
+  "testimonials": [
+    {
+      "name": "Sample intern A",
+      "country": "Germany",
+      "entity": "CC",
+      "company": "Digital marketing agency (sample)",
+      "quote": "This is a sample testimonial. A short quote from a past intern about their internship and life in Sri Lanka will appear here."
+    },
+    {
+      "name": "Sample intern B",
+      "country": "Brazil",
+      "entity": "Kandy",
+      "company": null,
+      "quote": "Another sample quote, to show how two or three testimonials sit side by side on the home page."
+    },
+    {
+      "name": "Sample intern C",
+      "country": "Egypt",
+      "entity": null,
+      "company": "Software company (sample)",
+      "quote": "Testimonials can name the entity, the company, or both."
+    }
+  ]
+}

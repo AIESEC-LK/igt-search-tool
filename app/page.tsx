@@ -3,11 +3,13 @@ import { ArrowRight, CalendarDays } from "lucide-react";
 import { EntityLogoPanel } from "@/components/entities/entity-logo";
 import { HeroSearch } from "@/components/home/hero-search";
 import { MonthCard } from "@/components/home/month-card";
+import { Testimonials } from "@/components/home/testimonials";
 import { SampleNotice } from "@/components/states/sample-notice";
 import { SourceUnavailable } from "@/components/states/source-unavailable";
 import { loadDataset } from "@/lib/data/load";
 import { searchHref } from "@/lib/filters";
 import { plural, todayISO } from "@/lib/format";
+import { testimonials } from "@/lib/people";
 import { entitySummaries, filterOptions, monthSummaries } from "@/lib/views";
 
 export default async function HomePage() {
@@ -16,6 +18,7 @@ export default async function HomePage() {
   const { dataset } = result;
   const months = monthSummaries(dataset, todayISO());
   const entities = entitySummaries(dataset);
+  const quotes = testimonials(dataset.isSample);
 
   return (
     <>
@@ -88,6 +91,12 @@ export default async function HomePage() {
           ))}
         </ul>
       </Section>
+
+      {quotes.length > 0 && (
+        <Section id="testimonials" title="From past interns" intro="What Global Talent interns say about their time in Sri Lanka.">
+          <Testimonials items={quotes} />
+        </Section>
+      )}
     </>
   );
 }
