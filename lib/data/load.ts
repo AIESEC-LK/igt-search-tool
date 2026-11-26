@@ -1,0 +1,22 @@
+import "server-only";
+import { connection } from "next/server";
+import type { Dataset } from "@/types/domain";
+import { getDataset } from "./source";
+import { SourceUnavailableError } from "./source-error";
+
+export type LoadResult = { ok: true; dataset: Dataset } | { ok: false; message: string; detail?: string };
+
+/**
+ * Loads the dataset at request time. Failures are returned rather than
+ * thrown so pages can explain them (production builds redact thrown errors).
+ */
+export async function loadDataset(): Promise<LoadResult> {
+  await connection();
+  try {
+    return { ok: true, dataset: await getDataset() };
+  } catch (error) {
+    console.error("[igt-search-tool] source unavailable:", error);
+    if (error instanceof SourceUnavailableError) return { ok: false, message: error.message, detail: error.detail };
+    return { ok: false, message: "The internship list could not be loaded." };
+  }
+}
