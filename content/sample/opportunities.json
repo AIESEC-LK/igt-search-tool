@@ -1,0 +1,1518 @@
+{
+  "_note": "SAMPLE DATA. Made-up internships in the live data's shape (EXPA field names, see lib/data/raw.ts). Shown only while DATA_SOURCE=sample; the site labels them as samples. Company names end in (sample) and apply links are not built for them.",
+  "opportunities": [
+    {
+      "id": "sample-101",
+      "title": "Digital Marketing Intern",
+      "description": "Join a growing digital team and help regional brands reach new audiences online.\n\nYou will work with designers, copywriters and account managers on social media campaigns for clients across retail, tourism and finance.",
+      "sub_product": {
+        "name": "Marketing"
+      },
+      "organisation": {
+        "name": "Digital marketing agency (sample)",
+        "website": "https://example.com",
+        "summary": "A sample company used to preview this page. Real company details appear here once live data is connected.",
+        "industry": "Advertising and marketing",
+        "size": "50–200 employees"
+      },
+      "host_lc": {
+        "id": "222",
+        "name": "Colombo Central"
+      },
+      "location": "Colombo 03, Sri Lanka",
+      "role_info": {
+        "responsibilities": [
+          "Plan and schedule social media content for 3–4 client brands",
+          "Track campaign results and prepare weekly reports",
+          "Research competitors and trends to suggest new campaign ideas",
+          "Write first drafts of posts, captions and short blog articles",
+          "Support the team at client meetings and photo shoots",
+          "Keep the content calendar and asset library up to date"
+        ],
+        "learning_points_list": [
+          "Running paid social campaigns end to end",
+          "Working with clients in a multicultural team"
+        ]
+      },
+      "specifics_info": {
+        "salary": 80000,
+        "salary_currency": {
+          "alphabetic_code": "LKR"
+        },
+        "salary_periodicity": "monthly",
+        "working_hours": 40,
+        "working_days": 5,
+        "expected_work_schedule": {
+          "from": "09:00",
+          "to": "17:00"
+        }
+      },
+      "opportunity_fee": {
+        "fee": 350,
+        "currency": "USD",
+        "breakdown": [
+          {
+            "label": "Programme fee",
+            "amount": 250
+          },
+          {
+            "label": "Airport pickup",
+            "amount": 40
+          },
+          {
+            "label": "Arrival and orientation",
+            "amount": 60
+          }
+        ],
+        "note": "Paid once, after you are accepted. Not refundable after your visa is issued."
+      },
+      "logistics_info": {
+        "accommodation_provided": "provided",
+        "accommodation_covered": "covered",
+        "accommodation_details": "Shared room in a host apartment close to the office",
+        "food_provided": "provided",
+        "food_covered": "partially_covered",
+        "no_of_meals": 2,
+        "food_details": "Breakfast and lunch on working days",
+        "transportation_provided": "provided",
+        "transportation_covered": "covered",
+        "transportation_details": "Daily office shuttle",
+        "computer_provided": "provided",
+        "visa_type": "Business visa, changed to a work visa on arrival",
+        "visa_duration": "Length of the internship",
+        "visa_link": "https://www.immigration.gov.lk/",
+        "health_insurance_info": "Covered by the company for the whole internship"
+      },
+      "available_slots": [
+        {
+          "id": "S1",
+          "start_date": "2027-01-04",
+          "end_date": "2027-03-26",
+          "openings": 2,
+          "available_openings": 2,
+          "status": "open"
+        },
+        {
+          "id": "S2",
+          "start_date": "2027-03-01",
+          "end_date": "2027-08-27",
+          "openings": 1,
+          "available_openings": 1,
+          "status": "open"
+        },
+        {
+          "id": "S3",
+          "start_date": "2027-06-07",
+          "end_date": "2027-08-27",
+          "openings": 2,
+          "available_openings": 2,
+          "status": "open"
+        }
+      ],
+      "applications_close_date": "2026-12-20",
+      "languages": [
+        {
+          "constant_name": "English",
+          "level": "Fluent",
+          "option": "required"
+        },
+        {
+          "constant_name": "French",
+          "level": "Basic",
+          "option": "preferred"
+        }
+      ],
+      "nationalities": [],
+      "skills": [
+        {
+          "constant_name": "Social media marketing",
+          "level": "Intermediate",
+          "option": "required"
+        },
+        {
+          "constant_name": "Copywriting",
+          "level": null,
+          "option": "preferred"
+        }
+      ],
+      "backgrounds": [
+        {
+          "constant_name": "Marketing",
+          "level": null,
+          "option": "required"
+        },
+        {
+          "constant_name": "Communications",
+          "level": null,
+          "option": "preferred"
+        }
+      ]
+    },
+    {
+      "id": "sample-102",
+      "title": "Business Development Associate",
+      "description": "Help an export business find new buyers in Europe and the Middle East.",
+      "sub_product": {
+        "name": "Business Development"
+      },
+      "organisation": {
+        "name": "Export trading company (sample)",
+        "summary": "A sample company used to preview this page.",
+        "industry": "Trade and export"
+      },
+      "host_lc": {
+        "id": "872",
+        "name": "Colombo North"
+      },
+      "location": "Wattala, Sri Lanka",
+      "role_info": {
+        "responsibilities": "Build lists of potential buyers in target markets\nContact leads by email and LinkedIn\nPrepare short market reports for the sales manager\nKeep the CRM tidy and up to date",
+        "learning_points_list": []
+      },
+      "specifics_info": {
+        "salary": 120000,
+        "salary_currency": {
+          "alphabetic_code": "LKR"
+        },
+        "salary_periodicity": "monthly",
+        "working_hours": 45,
+        "working_days": 5.5,
+        "expected_work_schedule": {
+          "from": "08:30",
+          "to": "17:30"
+        }
+      },
+      "opportunity_fee": null,
+      "logistics_info": {
+        "accommodation_provided": "not_provided",
+        "food_provided": "provided",
+        "food_covered": "covered",
+        "no_of_meals": 1,
+        "transportation_provided": null
+      },
+      "available_slots": [
+        {
+          "id": "S4",
+          "start_date": "2027-02-01",
+          "end_date": "2027-07-30",
+          "openings": 1,
+          "available_openings": 1,
+          "status": "open"
+        },
+        {
+          "id": "S5",
+          "start_date": "2027-09-06",
+          "end_date": "2028-03-03",
+          "openings": 1,
+          "available_openings": 1,
+          "status": "open"
+        }
+      ],
+      "applications_close_date": null,
+      "languages": [
+        {
+          "constant_name": "English",
+          "level": "Fluent",
+          "option": "required"
+        }
+      ],
+      "nationalities": [
+        {
+          "name": "Germany"
+        },
+        {
+          "name": "France"
+        },
+        {
+          "name": "Netherlands"
+        },
+        {
+          "name": "Italy"
+        }
+      ],
+      "skills": [
+        {
+          "constant_name": "Sales",
+          "level": null,
+          "option": "required"
+        },
+        {
+          "constant_name": "Negotiation",
+          "level": null,
+          "option": "preferred"
+        }
+      ],
+      "backgrounds": [
+        {
+          "constant_name": "Business administration",
+          "level": null,
+          "option": "required"
+        }
+      ]
+    },
+    {
+      "id": "sample-103",
+      "title": "Junior Software Engineer (React)",
+      "description": "Build features for a web product used by schools across South Asia. You'll join a squad of six engineers and ship to production from your second week.",
+      "sub_product": {
+        "name": "Information Technology"
+      },
+      "organisation": {
+        "name": "Software company (sample)",
+        "website": "https://example.org",
+        "summary": "A sample company used to preview this page.",
+        "industry": "Software",
+        "size": "200–500 employees"
+      },
+      "host_lc": {
+        "id": "2188",
+        "name": "SLIIT"
+      },
+      "location": "Malabe, Sri Lanka",
+      "role_info": {
+        "responsibilities": [
+          "Build and test React components",
+          "Fix bugs reported by users",
+          "Review pull requests with a senior engineer",
+          "Write short technical notes for new features",
+          "Join daily stand-ups and sprint planning"
+        ],
+        "learning_points_list": [
+          "Modern front-end practices",
+          "Working in agile sprints"
+        ]
+      },
+      "specifics_info": {
+        "salary": 150000,
+        "salary_currency": {
+          "alphabetic_code": "LKR"
+        },
+        "salary_periodicity": "monthly",
+        "working_hours": 40,
+        "working_days": 5,
+        "expected_work_schedule": {
+          "from": "09:30",
+          "to": "18:00"
+        }
+      },
+      "opportunity_fee": {
+        "fee": 350,
+        "currency": "USD",
+        "breakdown": [
+          {
+            "label": "Programme fee",
+            "amount": 250
+          },
+          {
+            "label": "Airport pickup",
+            "amount": 40
+          },
+          {
+            "label": "Arrival and orientation",
+            "amount": 60
+          }
+        ]
+      },
+      "logistics_info": {
+        "accommodation_provided": "provided",
+        "accommodation_covered": "not_covered",
+        "accommodation_details": "The host team helps you find a shared house nearby",
+        "computer_provided": "provided",
+        "health_insurance_info": "Buy your own travel and health insurance before you arrive"
+      },
+      "available_slots": [
+        {
+          "id": "S6",
+          "start_date": "2027-01-11",
+          "end_date": "2027-07-09",
+          "openings": 2,
+          "available_openings": 2,
+          "status": "open"
+        },
+        {
+          "id": "S7",
+          "start_date": "2027-04-05",
+          "end_date": "2027-12-24",
+          "openings": 1,
+          "available_openings": 1,
+          "status": "open"
+        },
+        {
+          "id": "S8",
+          "start_date": "2027-07-05",
+          "end_date": "2028-06-30",
+          "openings": 1,
+          "available_openings": 1,
+          "status": "open"
+        }
+      ],
+      "applications_close_date": "2026-12-31",
+      "languages": [
+        {
+          "constant_name": "English",
+          "level": "Advanced",
+          "option": "required"
+        }
+      ],
+      "nationalities": [],
+      "skills": [
+        {
+          "constant_name": "JavaScript",
+          "level": "Intermediate",
+          "option": "required"
+        },
+        {
+          "constant_name": "React",
+          "level": "Basic",
+          "option": "required"
+        },
+        {
+          "constant_name": "TypeScript",
+          "level": null,
+          "option": "preferred"
+        }
+      ],
+      "backgrounds": [
+        {
+          "constant_name": "Computer science",
+          "level": null,
+          "option": "required"
+        },
+        {
+          "constant_name": "Software engineering",
+          "level": null,
+          "option": "required"
+        }
+      ]
+    },
+    {
+      "id": "sample-104",
+      "title": "Finance and Accounting Intern",
+      "description": "Support the finance team with month-end closing, reporting and audit preparation.",
+      "sub_product": {
+        "name": "Finance"
+      },
+      "organisation": {
+        "name": "Financial services firm (sample)",
+        "summary": "A sample company used to preview this page.",
+        "industry": "Financial services"
+      },
+      "host_lc": {
+        "id": "1340",
+        "name": "Colombo South"
+      },
+      "location": "Colombo 04, Sri Lanka",
+      "role_info": {
+        "responsibilities": [
+          "Prepare reconciliations",
+          "Help with monthly management reports",
+          "Collect documents for the yearly audit"
+        ],
+        "learning_points_list": []
+      },
+      "specifics_info": {
+        "salary": 70000,
+        "salary_currency": {
+          "alphabetic_code": "LKR"
+        },
+        "salary_periodicity": "monthly",
+        "working_hours": null,
+        "working_days": null,
+        "expected_work_schedule": null
+      },
+      "opportunity_fee": {
+        "fee": 350,
+        "currency": "USD",
+        "breakdown": [
+          {
+            "label": "Programme fee",
+            "amount": 250
+          },
+          {
+            "label": "Airport pickup",
+            "amount": 40
+          },
+          {
+            "label": "Arrival and orientation",
+            "amount": 60
+          }
+        ],
+        "note": "Paid once, after you are accepted. Not refundable after your visa is issued."
+      },
+      "logistics_info": {
+        "food_provided": "provided",
+        "no_of_meals": 1
+      },
+      "available_slots": [
+        {
+          "id": "S9",
+          "start_date": "2027-01-18",
+          "end_date": "2027-04-09",
+          "openings": 1,
+          "available_openings": 1,
+          "status": "open"
+        },
+        {
+          "id": "S10",
+          "start_date": "2027-05-03",
+          "end_date": "2027-07-23",
+          "openings": 1,
+          "available_openings": 1,
+          "status": "open"
+        }
+      ],
+      "applications_close_date": null,
+      "languages": [
+        {
+          "constant_name": "English",
+          "level": "Advanced",
+          "option": "required"
+        }
+      ],
+      "nationalities": [],
+      "skills": [
+        {
+          "constant_name": "Excel",
+          "level": "Advanced",
+          "option": "required"
+        }
+      ],
+      "backgrounds": [
+        {
+          "constant_name": "Finance",
+          "level": null,
+          "option": "required"
+        },
+        {
+          "constant_name": "Accounting",
+          "level": null,
+          "option": "required"
+        }
+      ]
+    },
+    {
+      "id": "sample-105",
+      "title": "Hotel Operations Trainee",
+      "description": "Rotate through front office, food and beverage and guest relations at a hill-country hotel.",
+      "sub_product": {
+        "name": "Hospitality and Tourism"
+      },
+      "organisation": {
+        "name": "Boutique hotel group (sample)",
+        "summary": "A sample company used to preview this page.",
+        "industry": "Hospitality"
+      },
+      "host_lc": {
+        "id": "2204",
+        "name": "Kandy"
+      },
+      "location": "Kandy, Sri Lanka",
+      "role_info": {
+        "responsibilities": [
+          "Welcome guests and handle check-ins",
+          "Help plan guest activities and tours",
+          "Support the restaurant team during busy periods",
+          "Collect guest feedback and suggest improvements"
+        ],
+        "learning_points_list": [
+          "Hotel operations",
+          "Guest experience design"
+        ]
+      },
+      "specifics_info": {
+        "salary": 45000,
+        "salary_currency": {
+          "alphabetic_code": "LKR"
+        },
+        "salary_periodicity": "monthly",
+        "working_hours": 48,
+        "working_days": 6,
+        "expected_work_schedule": {
+          "from": "07:00",
+          "to": "15:00"
+        }
+      },
+      "opportunity_fee": null,
+      "logistics_info": {
+        "accommodation_provided": "provided",
+        "accommodation_covered": "covered",
+        "accommodation_details": "Staff quarters on the hotel grounds",
+        "food_provided": "provided",
+        "food_covered": "covered",
+        "no_of_meals": 3,
+        "transportation_provided": "not_provided"
+      },
+      "available_slots": [
+        {
+          "id": "S11",
+          "start_date": "2026-12-14",
+          "end_date": "2027-03-05",
+          "openings": 3,
+          "available_openings": 3,
+          "status": "open"
+        },
+        {
+          "id": "S12",
+          "start_date": "2027-06-07",
+          "end_date": "2027-08-27",
+          "openings": 3,
+          "available_openings": 3,
+          "status": "open"
+        },
+        {
+          "id": "S13",
+          "start_date": "2027-10-04",
+          "end_date": "2027-12-24",
+          "openings": 2,
+          "available_openings": 2,
+          "status": "open"
+        }
+      ],
+      "applications_close_date": null,
+      "languages": [
+        {
+          "constant_name": "English",
+          "level": "Fluent",
+          "option": "required"
+        },
+        {
+          "constant_name": "German",
+          "level": "Intermediate",
+          "option": "preferred"
+        },
+        {
+          "constant_name": "Chinese",
+          "level": "Basic",
+          "option": "preferred"
+        }
+      ],
+      "nationalities": [],
+      "skills": [
+        {
+          "constant_name": "Customer service",
+          "level": null,
+          "option": "required"
+        }
+      ],
+      "backgrounds": [
+        {
+          "constant_name": "Hospitality management",
+          "level": null,
+          "option": "required"
+        },
+        {
+          "constant_name": "Tourism",
+          "level": null,
+          "option": "preferred"
+        }
+      ]
+    },
+    {
+      "id": "sample-106",
+      "title": "Mechanical Engineering Intern",
+      "description": "Work with the production engineering team on process improvements in a factory that makes household appliances.",
+      "sub_product": {
+        "name": "Engineering"
+      },
+      "organisation": {
+        "name": "Manufacturing company (sample)",
+        "summary": "A sample company used to preview this page.",
+        "industry": "Manufacturing",
+        "size": "500+ employees"
+      },
+      "host_lc": {
+        "id": "2186",
+        "name": "NSBM"
+      },
+      "location": "Homagama, Sri Lanka",
+      "role_info": {
+        "responsibilities": [
+          "Measure and map production line steps",
+          "Suggest and test small process changes",
+          "Prepare CAD drawings for jigs and fixtures",
+          "Report results to the plant engineer"
+        ],
+        "learning_points_list": []
+      },
+      "specifics_info": {
+        "salary": 90000,
+        "salary_currency": {
+          "alphabetic_code": "LKR"
+        },
+        "salary_periodicity": "monthly",
+        "working_hours": 45,
+        "working_days": 5,
+        "expected_work_schedule": {
+          "from": "08:00",
+          "to": "17:00"
+        }
+      },
+      "opportunity_fee": {
+        "fee": 350,
+        "currency": "USD",
+        "breakdown": [
+          {
+            "label": "Programme fee",
+            "amount": 250
+          },
+          {
+            "label": "Airport pickup",
+            "amount": 40
+          },
+          {
+            "label": "Arrival and orientation",
+            "amount": 60
+          }
+        ],
+        "note": "Paid once, after you are accepted. Not refundable after your visa is issued."
+      },
+      "logistics_info": {
+        "transportation_provided": "provided",
+        "transportation_covered": "covered",
+        "transportation_details": "Factory bus from Maharagama",
+        "food_provided": "provided",
+        "food_covered": "covered",
+        "no_of_meals": 2,
+        "health_insurance_info": "Accident cover while at the factory"
+      },
+      "available_slots": [
+        {
+          "id": "S14",
+          "start_date": "2027-02-15",
+          "end_date": "2027-08-13",
+          "openings": 2,
+          "available_openings": 2,
+          "status": "open"
+        },
+        {
+          "id": "S15",
+          "start_date": "2027-08-02",
+          "end_date": "2028-07-28",
+          "openings": 1,
+          "available_openings": 1,
+          "status": "open"
+        }
+      ],
+      "applications_close_date": "2027-01-15",
+      "languages": [
+        {
+          "constant_name": "English",
+          "level": "Advanced",
+          "option": "required"
+        }
+      ],
+      "nationalities": [],
+      "skills": [
+        {
+          "constant_name": "AutoCAD",
+          "level": "Intermediate",
+          "option": "required"
+        },
+        {
+          "constant_name": "SolidWorks",
+          "level": null,
+          "option": "preferred"
+        }
+      ],
+      "backgrounds": [
+        {
+          "constant_name": "Mechanical engineering",
+          "level": null,
+          "option": "required"
+        }
+      ]
+    },
+    {
+      "id": "sample-107",
+      "title": "Content Marketing Intern",
+      "description": "Tell stories about Sri Lanka for travellers around the world.",
+      "sub_product": {
+        "name": "Marketing"
+      },
+      "organisation": {
+        "name": "Travel start-up (sample)",
+        "summary": "A sample company used to preview this page.",
+        "industry": "Travel"
+      },
+      "host_lc": {
+        "id": "221",
+        "name": "USJ"
+      },
+      "location": "Nugegoda, Sri Lanka",
+      "role_info": {
+        "responsibilities": [
+          "Write travel guides and blog posts",
+          "Edit short videos for social media",
+          "Help run a monthly newsletter"
+        ],
+        "learning_points_list": [
+          "SEO basics",
+          "Video editing"
+        ]
+      },
+      "specifics_info": {
+        "salary": 50000,
+        "salary_currency": {
+          "alphabetic_code": "LKR"
+        },
+        "salary_periodicity": "monthly",
+        "working_hours": null,
+        "working_days": null,
+        "expected_work_schedule": null
+      },
+      "opportunity_fee": null,
+      "logistics_info": null,
+      "available_slots": [
+        {
+          "id": "S16",
+          "start_date": "2027-03-01",
+          "end_date": "2027-05-21",
+          "openings": 2,
+          "available_openings": 2,
+          "status": "open"
+        },
+        {
+          "id": "S17",
+          "start_date": "2027-07-05",
+          "end_date": "2027-09-24",
+          "openings": 2,
+          "available_openings": 2,
+          "status": "open"
+        },
+        {
+          "id": "S18",
+          "start_date": "2027-11-01",
+          "end_date": "2028-01-21",
+          "openings": 1,
+          "available_openings": 1,
+          "status": "open"
+        }
+      ],
+      "applications_close_date": null,
+      "languages": [
+        {
+          "constant_name": "English",
+          "level": "Fluent",
+          "option": "required"
+        },
+        {
+          "constant_name": "Spanish",
+          "level": "Intermediate",
+          "option": "preferred"
+        }
+      ],
+      "nationalities": [],
+      "skills": [
+        {
+          "constant_name": "Writing",
+          "level": null,
+          "option": "required"
+        },
+        {
+          "constant_name": "Video editing",
+          "level": null,
+          "option": "preferred"
+        }
+      ],
+      "backgrounds": []
+    },
+    {
+      "id": "sample-108",
+      "title": "Data Analyst Intern",
+      "description": "Turn customer data into insights the product team can act on.",
+      "sub_product": {
+        "name": "Information Technology"
+      },
+      "organisation": {
+        "name": "Telecommunications company (sample)",
+        "summary": "A sample company used to preview this page.",
+        "industry": "Telecommunications",
+        "size": "1,000+ employees"
+      },
+      "host_lc": {
+        "id": "222",
+        "name": "Colombo Central"
+      },
+      "location": "Colombo 02, Sri Lanka",
+      "role_info": {
+        "responsibilities": [
+          "Clean and combine data from several systems",
+          "Build dashboards for the product team",
+          "Present findings at the monthly review"
+        ],
+        "learning_points_list": [
+          "SQL at scale",
+          "Presenting data to managers"
+        ]
+      },
+      "specifics_info": {
+        "salary": 140000,
+        "salary_currency": {
+          "alphabetic_code": "LKR"
+        },
+        "salary_periodicity": "monthly",
+        "working_hours": 40,
+        "working_days": 5,
+        "expected_work_schedule": {
+          "from": "09:00",
+          "to": "17:30"
+        }
+      },
+      "opportunity_fee": {
+        "fee": 350,
+        "currency": "USD",
+        "breakdown": [
+          {
+            "label": "Programme fee",
+            "amount": 250
+          },
+          {
+            "label": "Airport pickup",
+            "amount": 40
+          },
+          {
+            "label": "Arrival and orientation",
+            "amount": 60
+          }
+        ],
+        "note": "Paid once, after you are accepted. Not refundable after your visa is issued."
+      },
+      "logistics_info": {
+        "computer_provided": "provided",
+        "transportation_provided": "provided",
+        "transportation_covered": "partially_covered",
+        "food_provided": "provided",
+        "no_of_meals": 1
+      },
+      "available_slots": [
+        {
+          "id": "S19",
+          "start_date": "2027-01-25",
+          "end_date": "2027-07-23",
+          "openings": 1,
+          "available_openings": 1,
+          "status": "open"
+        },
+        {
+          "id": "S20",
+          "start_date": "2027-05-03",
+          "end_date": "2027-10-29",
+          "openings": 2,
+          "available_openings": 2,
+          "status": "open"
+        }
+      ],
+      "applications_close_date": "2027-01-05",
+      "languages": [
+        {
+          "constant_name": "English",
+          "level": "Advanced",
+          "option": "required"
+        }
+      ],
+      "nationalities": [],
+      "skills": [
+        {
+          "constant_name": "SQL",
+          "level": "Intermediate",
+          "option": "required"
+        },
+        {
+          "constant_name": "Python",
+          "level": "Basic",
+          "option": "required"
+        },
+        {
+          "constant_name": "Power BI",
+          "level": null,
+          "option": "preferred"
+        }
+      ],
+      "backgrounds": [
+        {
+          "constant_name": "Statistics",
+          "level": null,
+          "option": "required"
+        },
+        {
+          "constant_name": "Computer science",
+          "level": null,
+          "option": "required"
+        }
+      ]
+    },
+    {
+      "id": "sample-109",
+      "title": "Sales and Partnerships Intern",
+      "description": "Grow partnerships with schools and universities in the Central Province.",
+      "sub_product": {
+        "name": "Business Development"
+      },
+      "organisation": {
+        "name": "Education technology company (sample)",
+        "summary": "A sample company used to preview this page.",
+        "industry": "Education"
+      },
+      "host_lc": {
+        "id": "2204",
+        "name": "Kandy"
+      },
+      "location": "Kandy, Sri Lanka",
+      "role_info": {
+        "responsibilities": [
+          "Meet school principals and present the product",
+          "Follow up on leads",
+          "Organise demo events"
+        ],
+        "learning_points_list": []
+      },
+      "specifics_info": {
+        "salary": 55000,
+        "salary_currency": {
+          "alphabetic_code": "LKR"
+        },
+        "salary_periodicity": "monthly",
+        "working_hours": 40,
+        "working_days": 5,
+        "expected_work_schedule": null
+      },
+      "opportunity_fee": null,
+      "logistics_info": {
+        "accommodation_provided": "provided",
+        "accommodation_covered": "covered",
+        "food_provided": "provided",
+        "food_covered": "covered",
+        "no_of_meals": 3
+      },
+      "available_slots": [
+        {
+          "id": "S21",
+          "start_date": "2027-04-05",
+          "end_date": "2027-06-25",
+          "openings": 2,
+          "available_openings": 2,
+          "status": "open"
+        },
+        {
+          "id": "S22",
+          "start_date": "2027-09-06",
+          "end_date": "2027-11-26",
+          "openings": 1,
+          "available_openings": 1,
+          "status": "open"
+        }
+      ],
+      "applications_close_date": null,
+      "languages": [
+        {
+          "constant_name": "English",
+          "level": "Fluent",
+          "option": "required"
+        }
+      ],
+      "nationalities": [],
+      "skills": [
+        {
+          "constant_name": "Public speaking",
+          "level": null,
+          "option": "required"
+        }
+      ],
+      "backgrounds": []
+    },
+    {
+      "id": "sample-110",
+      "title": "Investment Research Intern",
+      "description": "Research listed companies on the Colombo Stock Exchange and support analysts with valuation models.",
+      "sub_product": {
+        "name": "Finance"
+      },
+      "organisation": {
+        "name": "Investment bank (sample)",
+        "summary": "A sample company used to preview this page.",
+        "industry": "Banking"
+      },
+      "host_lc": {
+        "id": "872",
+        "name": "Colombo North"
+      },
+      "location": "Colombo 01, Sri Lanka",
+      "role_info": {
+        "responsibilities": [
+          "Update financial models",
+          "Summarise company announcements",
+          "Help prepare sector reports"
+        ],
+        "learning_points_list": [
+          "Equity valuation",
+          "Report writing"
+        ]
+      },
+      "specifics_info": {
+        "salary": 100000,
+        "salary_currency": {
+          "alphabetic_code": "LKR"
+        },
+        "salary_periodicity": "monthly",
+        "working_hours": 45,
+        "working_days": 5,
+        "expected_work_schedule": {
+          "from": "08:30",
+          "to": "17:30"
+        }
+      },
+      "opportunity_fee": {
+        "fee": 350,
+        "currency": "USD",
+        "breakdown": [
+          {
+            "label": "Programme fee",
+            "amount": 250
+          },
+          {
+            "label": "Airport pickup",
+            "amount": 40
+          },
+          {
+            "label": "Arrival and orientation",
+            "amount": 60
+          }
+        ],
+        "note": "Paid once, after you are accepted. Not refundable after your visa is issued."
+      },
+      "logistics_info": {
+        "visa_type": "Work visa",
+        "visa_duration": "Up to 12 months",
+        "visa_link": "https://www.immigration.gov.lk/",
+        "health_insurance_info": "Company health plan from your first day"
+      },
+      "available_slots": [
+        {
+          "id": "S23",
+          "start_date": "2027-06-07",
+          "end_date": "2027-12-03",
+          "openings": 1,
+          "available_openings": 1,
+          "status": "open"
+        },
+        {
+          "id": "S24",
+          "start_date": "2027-08-02",
+          "end_date": "2028-07-28",
+          "openings": 1,
+          "available_openings": 1,
+          "status": "open"
+        }
+      ],
+      "applications_close_date": null,
+      "languages": [
+        {
+          "constant_name": "English",
+          "level": "Fluent",
+          "option": "required"
+        }
+      ],
+      "nationalities": [],
+      "skills": [
+        {
+          "constant_name": "Financial modelling",
+          "level": "Intermediate",
+          "option": "required"
+        }
+      ],
+      "backgrounds": [
+        {
+          "constant_name": "Finance",
+          "level": null,
+          "option": "required"
+        },
+        {
+          "constant_name": "Economics",
+          "level": null,
+          "option": "required"
+        }
+      ]
+    },
+    {
+      "id": "sample-111",
+      "title": "Civil Engineering Site Intern",
+      "description": "Join site engineers on a residential building project.",
+      "sub_product": {
+        "name": "Engineering"
+      },
+      "organisation": {
+        "name": "Construction company (sample)",
+        "summary": "A sample company used to preview this page.",
+        "industry": "Construction"
+      },
+      "host_lc": {
+        "id": "1340",
+        "name": "Colombo South"
+      },
+      "location": "Mount Lavinia, Sri Lanka",
+      "role_info": {
+        "responsibilities": [
+          "Check work on site against drawings",
+          "Keep daily site records",
+          "Help with quantity estimates"
+        ],
+        "learning_points_list": []
+      },
+      "specifics_info": {
+        "salary": 60000,
+        "salary_currency": {
+          "alphabetic_code": "LKR"
+        },
+        "salary_periodicity": "monthly",
+        "working_hours": 50,
+        "working_days": 6,
+        "expected_work_schedule": {
+          "from": "07:30",
+          "to": "16:30"
+        }
+      },
+      "opportunity_fee": null,
+      "logistics_info": {
+        "transportation_provided": "provided",
+        "transportation_covered": "covered",
+        "health_insurance_info": "Site accident insurance"
+      },
+      "available_slots": [
+        {
+          "id": "S25",
+          "start_date": "2027-03-08",
+          "end_date": "2027-05-28",
+          "openings": 2,
+          "available_openings": 2,
+          "status": "open"
+        },
+        {
+          "id": "S26",
+          "start_date": "2027-10-04",
+          "end_date": "2028-03-31",
+          "openings": 1,
+          "available_openings": 1,
+          "status": "open"
+        }
+      ],
+      "applications_close_date": null,
+      "languages": [
+        {
+          "constant_name": "English",
+          "level": "Intermediate",
+          "option": "required"
+        }
+      ],
+      "nationalities": [],
+      "skills": [
+        {
+          "constant_name": "AutoCAD",
+          "level": "Basic",
+          "option": "required"
+        }
+      ],
+      "backgrounds": [
+        {
+          "constant_name": "Civil engineering",
+          "level": null,
+          "option": "required"
+        }
+      ]
+    },
+    {
+      "id": "sample-112",
+      "title": "Guest Experience Intern",
+      "description": "Help guests have the best stay of their trip at a south-coast resort.",
+      "sub_product": {
+        "name": "Hospitality and Tourism"
+      },
+      "organisation": {
+        "name": "Beach resort (sample)",
+        "summary": "A sample company used to preview this page.",
+        "industry": "Hospitality"
+      },
+      "host_lc": {
+        "id": "221",
+        "name": "USJ"
+      },
+      "location": "Bentota, Sri Lanka",
+      "role_info": {
+        "responsibilities": [
+          "Greet guests and answer questions",
+          "Plan excursions with the activities team",
+          "Handle guest feedback"
+        ],
+        "learning_points_list": []
+      },
+      "specifics_info": {
+        "salary": 40000,
+        "salary_currency": {
+          "alphabetic_code": "LKR"
+        },
+        "salary_periodicity": "weekly",
+        "working_hours": 48,
+        "working_days": 6,
+        "expected_work_schedule": null
+      },
+      "opportunity_fee": null,
+      "logistics_info": {
+        "accommodation_provided": "provided",
+        "accommodation_covered": "covered",
+        "food_provided": "provided",
+        "food_covered": "covered",
+        "no_of_meals": 3,
+        "transportation_provided": "provided"
+      },
+      "available_slots": [
+        {
+          "id": "S27",
+          "start_date": "2027-07-05",
+          "end_date": "2027-12-31",
+          "openings": 2,
+          "available_openings": 2,
+          "status": "open"
+        },
+        {
+          "id": "S28",
+          "start_date": "2027-12-06",
+          "end_date": "2028-02-25",
+          "openings": 3,
+          "available_openings": 3,
+          "status": "open"
+        }
+      ],
+      "applications_close_date": null,
+      "languages": [
+        {
+          "constant_name": "English",
+          "level": "Fluent",
+          "option": "required"
+        },
+        {
+          "constant_name": "Russian",
+          "level": "Intermediate",
+          "option": "preferred"
+        }
+      ],
+      "nationalities": [],
+      "skills": [],
+      "backgrounds": [
+        {
+          "constant_name": "Hospitality management",
+          "level": null,
+          "option": "required"
+        }
+      ]
+    },
+    {
+      "id": "sample-113",
+      "title": "UI/UX Design Intern",
+      "description": "Design screens and prototypes for mobile apps.",
+      "sub_product": {
+        "name": "Information Technology"
+      },
+      "organisation": {
+        "name": "Product design studio (sample)",
+        "summary": "A sample company used to preview this page."
+      },
+      "host_lc": {
+        "id": "2186",
+        "name": "NSBM"
+      },
+      "location": "Colombo 05, Sri Lanka",
+      "role_info": {
+        "responsibilities": [
+          "Sketch user flows",
+          "Build prototypes in Figma",
+          "Run short usability tests"
+        ],
+        "learning_points_list": [
+          "User research",
+          "Design systems"
+        ]
+      },
+      "specifics_info": {
+        "salary": 85000,
+        "salary_currency": {
+          "alphabetic_code": "LKR"
+        },
+        "salary_periodicity": "monthly",
+        "working_hours": 40,
+        "working_days": 5,
+        "expected_work_schedule": {
+          "from": "10:00",
+          "to": "18:00"
+        }
+      },
+      "opportunity_fee": {
+        "fee": 350,
+        "currency": "USD",
+        "breakdown": [
+          {
+            "label": "Programme fee",
+            "amount": 250
+          },
+          {
+            "label": "Airport pickup",
+            "amount": 40
+          },
+          {
+            "label": "Arrival and orientation",
+            "amount": 60
+          }
+        ],
+        "note": "Paid once, after you are accepted. Not refundable after your visa is issued."
+      },
+      "logistics_info": {
+        "computer_provided": "provided"
+      },
+      "available_slots": [
+        {
+          "id": "S29",
+          "start_date": "2027-02-01",
+          "end_date": "2027-04-23",
+          "openings": 1,
+          "available_openings": 1,
+          "status": "open"
+        },
+        {
+          "id": "S30",
+          "start_date": "2027-08-02",
+          "end_date": "2028-01-28",
+          "openings": 1,
+          "available_openings": 1,
+          "status": "open"
+        }
+      ],
+      "applications_close_date": null,
+      "languages": [
+        {
+          "constant_name": "English",
+          "level": "Advanced",
+          "option": "required"
+        }
+      ],
+      "nationalities": [],
+      "skills": [
+        {
+          "constant_name": "Figma",
+          "level": "Intermediate",
+          "option": "required"
+        }
+      ],
+      "backgrounds": [
+        {
+          "constant_name": "Design",
+          "level": null,
+          "option": "required"
+        }
+      ]
+    },
+    {
+      "id": "sample-114",
+      "title": "Brand Strategy Intern",
+      "description": "Help a well-known consumer brand plan its next product launch.",
+      "sub_product": {
+        "name": "Marketing"
+      },
+      "organisation": {
+        "name": "Consumer goods company (sample)",
+        "summary": "A sample company used to preview this page.",
+        "industry": "Consumer goods"
+      },
+      "host_lc": {
+        "id": "2188",
+        "name": "SLIIT"
+      },
+      "location": "Colombo 10, Sri Lanka",
+      "role_info": {
+        "responsibilities": [
+          "Analyse market research",
+          "Prepare launch presentations",
+          "Coordinate with the creative agency"
+        ],
+        "learning_points_list": []
+      },
+      "specifics_info": {
+        "salary": 90000,
+        "salary_currency": {
+          "alphabetic_code": "LKR"
+        },
+        "salary_periodicity": "monthly",
+        "working_hours": 40,
+        "working_days": 5,
+        "expected_work_schedule": null
+      },
+      "opportunity_fee": {
+        "fee": 350,
+        "currency": "USD",
+        "breakdown": [
+          {
+            "label": "Programme fee",
+            "amount": 250
+          },
+          {
+            "label": "Airport pickup",
+            "amount": 40
+          },
+          {
+            "label": "Arrival and orientation",
+            "amount": 60
+          }
+        ],
+        "note": "Paid once, after you are accepted. Not refundable after your visa is issued."
+      },
+      "logistics_info": {
+        "accommodation_provided": "provided",
+        "accommodation_covered": "partially_covered",
+        "food_provided": "not_provided"
+      },
+      "available_slots": [
+        {
+          "id": "S31",
+          "start_date": "2027-09-06",
+          "end_date": "2028-03-03",
+          "openings": 1,
+          "available_openings": 1,
+          "status": "open"
+        },
+        {
+          "id": "S32",
+          "start_date": "2027-10-04",
+          "end_date": "2028-09-29",
+          "openings": 1,
+          "available_openings": 1,
+          "status": "open"
+        }
+      ],
+      "applications_close_date": null,
+      "languages": [
+        {
+          "constant_name": "English",
+          "level": "Fluent",
+          "option": "required"
+        }
+      ],
+      "nationalities": [],
+      "skills": [
+        {
+          "constant_name": "Market research",
+          "level": null,
+          "option": "required"
+        }
+      ],
+      "backgrounds": [
+        {
+          "constant_name": "Marketing",
+          "level": null,
+          "option": "required"
+        },
+        {
+          "constant_name": "Business administration",
+          "level": null,
+          "option": "preferred"
+        }
+      ]
+    }
+  ]
+}
