@@ -8,29 +8,37 @@ import { cn } from "@/lib/utils";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 
 const LINKS = [
+  { href: "/", label: "Home" },
   { href: "/opportunities", label: "Internships" },
   { href: "/contact", label: "Contact" },
 ];
 
 function isActive(pathname: string, href: string) {
+  if (href === "/") return pathname === "/";
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
 export function NavLinks() {
   const pathname = usePathname();
-  return LINKS.map((link) => (
-    <Link
-      key={link.href}
-      href={link.href}
-      aria-current={isActive(pathname, link.href) ? "page" : undefined}
-      className={cn(
-        "rounded-full px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-ink",
-        isActive(pathname, link.href) && "text-primary",
-      )}
-    >
-      {link.label}
-    </Link>
-  ));
+  return (
+    <div className="flex items-center gap-1 rounded-xl bg-slate-100/80 p-1">
+      {LINKS.map((link) => (
+        <Link
+          key={link.href}
+          href={link.href}
+          aria-current={isActive(pathname, link.href) ? "page" : undefined}
+          className={cn(
+            "rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all duration-200",
+            isActive(pathname, link.href)
+              ? "bg-white text-[#067a80] shadow-sm"
+              : "text-slate-600 hover:text-slate-900",
+          )}
+        >
+          {link.label}
+        </Link>
+      ))}
+    </div>
+  );
 }
 
 export function MobileNav() {

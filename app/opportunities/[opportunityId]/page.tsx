@@ -36,7 +36,7 @@ function ApplyButton({ opportunity, isSample, className }: { opportunity: Opport
     );
   }
   return (
-    <a href={opportunity.applicationUrl} target="_blank" rel="noopener noreferrer" className={`${base} bg-primary text-primary-foreground hover:bg-primary-strong`}>
+    <a href={opportunity.applicationUrl} target="_blank" rel="noopener noreferrer" className={`${base} bg-gradient-to-r from-[#0cb9c1] to-[#067a80] text-white shadow-md shadow-cyan-500/20 transition hover:scale-[1.01]`}>
       Apply now
       <ExternalLink className="size-4" aria-hidden />
       <span className="sr-only">(opens in a new tab)</span>
@@ -46,8 +46,8 @@ function ApplyButton({ opportunity, isSample, className }: { opportunity: Opport
 
 function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
-    <section aria-labelledby={id} className="scroll-mt-28">
-      <h2 id={id} className="mb-4 text-2xl font-semibold text-ink">
+    <section aria-labelledby={id} className="glass-card scroll-mt-28 rounded-3xl p-6 sm:p-7">
+      <h2 id={id} className="mb-4 text-xl font-bold text-ink">
         {title}
       </h2>
       {children}
@@ -160,7 +160,7 @@ export default async function OpportunityPage({ params, searchParams }: PageProp
         </div>
       </div>
 
-      <nav aria-label="On this page" className="sticky top-16 z-30 border-b border-border bg-white/90 backdrop-blur">
+      <nav aria-label="On this page" className="sticky top-[5.25rem] z-30 border-b border-border/80 bg-white/90 backdrop-blur-xl">
         <ul className="container-page flex gap-1 overflow-x-auto py-2 text-sm font-medium">
           {nav.map((n) => (
             <li key={n.id}>
@@ -314,8 +314,8 @@ export default async function OpportunityPage({ params, searchParams }: PageProp
           </Section>
         </div>
 
-        <aside className="order-first lg:sticky lg:top-32 lg:order-none lg:self-start" aria-label="Summary">
-          <div className="space-y-5 rounded-3xl border border-border bg-card p-5 shadow-[0_18px_50px_-34px_rgba(27,36,48,0.5)]">
+        <aside className="order-first lg:sticky lg:top-36 lg:order-none lg:self-start" aria-label="Summary">
+          <div className="glass-panel space-y-5 rounded-3xl p-6">
             <dl className="space-y-4 text-sm">
               <Fact icon={Wallet} label="Salary">
                 {o.salary ? salaryText(o.salary) : <span className="font-normal text-muted-foreground">Not listed</span>}
