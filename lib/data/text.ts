@@ -4,10 +4,24 @@ export function clean(value: unknown): string {
   return String(value).replace(/\s+/g, " ").trim();
 }
 
+/** Strips HTML tags and decodes common entities while preserving line breaks. */
+export function stripHtml(value: string): string {
+  return value
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<\/(p|div|li|h[1-6])>/gi, "\n")
+    .replace(/<[^>]+>/g, "")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;/gi, "'");
+}
+
 /** Like clean, but keeps line breaks (for descriptions). */
 export function cleanMultiline(value: unknown): string {
   if (value === null || value === undefined) return "";
-  return String(value)
+  return stripHtml(String(value))
     .replace(/\r\n?/g, "\n")
     .split("\n")
     .map((line) => line.replace(/[ \t]+/g, " ").trim())

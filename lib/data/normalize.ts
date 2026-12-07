@@ -98,7 +98,18 @@ function hoursOf(info: ParsedRawOpportunity["specifics_info"]): WorkingHours | n
 
 /** Responsibilities arrive as a list or as text with one item per line or bullet. */
 function listOf(value: string[] | string | null | undefined): string[] {
-  const items = Array.isArray(value) ? value : cleanMultiline(value).split(/\n|•/);
+  const rawItems = Array.isArray(value) ? value : [value ?? ""];
+  const items: string[] = [];
+  for (const entry of rawItems) {
+    if (/<li\b/i.test(entry)) {
+      const matches = [...entry.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/gi)];
+      if (matches.length > 0) {
+        items.push(...matches.map((m) => cleanMultiline(m[1])));
+        continue;
+      }
+    }
+    items.push(...cleanMultiline(entry).split(/\n|•/));
+  }
   return items.map((item) => clean(item).replace(/^[-*•–]\s*/, "")).filter(Boolean);
 }
 

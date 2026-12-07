@@ -124,7 +124,7 @@ export interface Opportunity {
   applicationUrl: string | null;
 }
 
-export type DataSourceName = "sample";
+export type DataSourceName = "sample" | "expa";
 
 export interface Dataset {
   opportunities: Opportunity[];

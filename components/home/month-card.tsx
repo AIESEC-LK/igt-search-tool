@@ -13,7 +13,7 @@ export function MonthCard({ summary }: { summary: MonthSummary }) {
   const { month, bands, fields } = summary;
   const extra = fields.length - MAX_FIELDS;
   return (
-    <article className="group relative flex h-full flex-col rounded-2xl border border-border bg-card p-5 transition-[border-color,box-shadow] duration-200 hover:border-brand/40 hover:shadow-[0_10px_30px_-18px_rgba(6,122,128,0.45)]">
+    <article className="glass-card group relative flex h-full flex-col rounded-3xl p-5">
       <div className="flex items-start justify-between gap-3">
         <h3 className="text-xl font-semibold text-ink">
           <Link href={searchHref({ months: [month] })} className="outline-none after:absolute after:inset-0 after:rounded-2xl focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-ring">

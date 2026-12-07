@@ -1,5 +1,6 @@
 import type { DataSourceName } from "@/types/domain";
 import type { DataSettings } from "../settings";
+import { fetchExpa } from "./expa";
 import { fetchSample } from "./sample";
 
 /**
@@ -18,4 +19,5 @@ export interface SourceAdapter {
 
 export const SOURCES: Record<DataSourceName, SourceAdapter> = {
   sample: { fetch: fetchSample, buildApplyLinks: false },
+  expa: { fetch: fetchExpa, buildApplyLinks: true },
 };

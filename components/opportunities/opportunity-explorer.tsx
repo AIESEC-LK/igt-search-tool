@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Search, SearchX, SlidersHorizontal, X } from "lucide-react";
+import { ChevronDown, Search, SearchX, SlidersHorizontal, X } from "lucide-react";
 import { FilterPanel } from "@/components/opportunities/filter-panel";
 import { OpportunityCard } from "@/components/opportunities/opportunity-card";
 import { Sheet, SheetClose, SheetContent, SheetFooter, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -23,6 +23,7 @@ export function OpportunityExplorer({ opportunities, options, initialFilters }: 
   const [filters, setFilters] = useState<Filters>(initialFilters);
   const [query, setQuery] = useState(initialFilters.q);
   const [limit, setLimit] = useState(PAGE_SIZE);
+  const [sortOpen, setSortOpen] = useState(false);
   const resultsRef = useRef<HTMLHeadingElement>(null);
 
   // Typing filters immediately; the URL catches up after a short pause.
@@ -161,21 +162,48 @@ export function OpportunityExplorer({ opportunities, options, initialFilters }: 
                   </SheetFooter>
                 </SheetContent>
               </Sheet>
-              <label htmlFor="sort" className="sr-only">
-                Sort by
-              </label>
-              <select
-                id="sort"
-                value={filters.sort}
-                onChange={(e) => update({ sort: e.target.value as SortKey })}
-                className="h-11 rounded-xl border border-input bg-card px-3 text-sm font-medium text-ink shadow-xs"
-              >
-                {SORTS.map((s) => (
-                  <option key={s.value} value={s.value}>
-                    Sort: {s.label}
-                  </option>
-                ))}
-              </select>
+              <div className="relative mr-1">
+                <button
+                  id="sort"
+                  type="button"
+                  aria-haspopup="listbox"
+                  aria-expanded={sortOpen}
+                  onClick={() => setSortOpen((v) => !v)}
+                  className="inline-flex h-11 items-center gap-2 rounded-2xl border border-slate-200/80 bg-white/90 px-4 text-sm font-medium text-ink shadow-xs transition hover:border-[#0cb9c1]"
+                >
+                  <span>Sort: {SORTS.find((s) => s.value === filters.sort)?.label}</span>
+                  <ChevronDown className={`size-4 text-slate-400 transition-transform ${sortOpen ? "rotate-180" : ""}`} aria-hidden />
+                </button>
+                {sortOpen && (
+                  <ul
+                    role="listbox"
+                    aria-labelledby="sort"
+                    className="absolute right-0 z-30 mt-2 w-52 overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-1.5 shadow-xl"
+                  >
+                    {SORTS.map((s) => {
+                      const active = filters.sort === s.value;
+                      return (
+                        <li key={s.value} role="option" aria-selected={active}>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              update({ sort: s.value as SortKey });
+                              setSortOpen(false);
+                            }}
+                            className={`flex w-full items-center rounded-xl px-3 py-2 text-left text-sm font-medium transition ${
+                              active
+                                ? "bg-cyan-50 text-[#067a80]"
+                                : "text-slate-700 hover:bg-slate-50"
+                            }`}
+                          >
+                            Sort: {s.label}
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+              </div>
             </div>
           </div>
 
@@ -213,7 +241,7 @@ export function OpportunityExplorer({ opportunities, options, initialFilters }: 
             </div>
           ) : (
             <>
-              <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+              <ul className="mt-6 grid gap-4">
                 {results.slice(0, limit).map((o) => (
                   <li key={o.id}>
                     <OpportunityCard opportunity={o} filters={live} returnTo={returnTo} />
