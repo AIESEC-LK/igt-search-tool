@@ -23,7 +23,8 @@ export default function ContactPage() {
           National team
         </h2>
         <p className="mt-2 max-w-2xl text-muted-foreground">The Member Committee Vice President for incoming Global Talent.</p>
-        <div className="mt-4 max-w-lg rounded-2xl border border-border bg-card p-6">
+        <div className="glass-card mt-4 rounded-3xl p-7">
+          <span className="mb-3 inline-block rounded-full bg-cyan-50 px-3 py-1 text-xs font-semibold text-[#067a80]">National</span>
           <PersonDetails person={MCVP} showTelegram />
         </div>
       </section>
@@ -35,7 +36,7 @@ export default function ContactPage() {
         <p className="mt-2 max-w-2xl text-muted-foreground">The Local Committee Vice President for incoming Global Talent in each entity.</p>
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {ENTITY_CONTACTS.map(({ entity, lcvp }) => (
-            <li key={entity.slug} id={`entity-${entity.slug}`} className="flex scroll-mt-24 flex-col gap-4 rounded-2xl border border-border bg-card p-4">
+            <li key={entity.slug} id={`entity-${entity.slug}`} className="glass-card flex scroll-mt-24 flex-col gap-4 rounded-3xl p-5">
               <EntityLogoPanel team={entity} />
               <div className="px-1">
                 <h3 className="text-lg font-semibold text-ink">{entity.name.replace(/^AIESEC in /, "")}</h3>

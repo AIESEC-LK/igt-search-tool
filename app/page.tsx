@@ -23,14 +23,20 @@ export default async function HomePage() {
   return (
     <>
       {dataset.isSample && <SampleNotice />}
-      <section className="border-b border-border bg-gradient-to-b from-accent/70 to-white">
-        <div className="container-page py-14 sm:py-20">
-          <div className="max-w-3xl">
-            <p className="text-sm font-semibold tracking-wide text-primary uppercase">AIESEC Global Talent · Sri Lanka</p>
-            <h1 className="mt-3 text-[2.4rem] leading-[1.08] font-semibold text-ink sm:text-5xl lg:text-[3.5rem]">
-              Find your internship in Sri Lanka.
+      <section className="relative pt-10 pb-8 sm:pt-14 sm:pb-12">
+        <div className="container-page">
+          <div className="mx-auto max-w-3xl text-center">
+            <span className="inline-flex items-center gap-2 rounded-full border border-cyan-200/80 bg-white/80 px-4 py-1.5 text-xs font-semibold tracking-wide text-primary shadow-sm backdrop-blur">
+              <span className="size-1.5 rounded-full bg-brand" aria-hidden />
+              AIESEC Global Talent · Sri Lanka
+            </span>
+            <h1 className="mt-4 text-[2.4rem] leading-[1.08] font-semibold text-ink sm:text-5xl lg:text-[3.5rem]">
+              Find your internship in{" "}
+              <span className="bg-gradient-to-r from-[#0cb9c1] to-[#067a80] bg-clip-text text-transparent">
+                Sri Lanka.
+              </span>
             </h1>
-            <p className="mt-5 max-w-xl text-lg text-muted-foreground">
+            <p className="mx-auto mt-4 max-w-xl text-lg text-muted-foreground">
               Paid professional internships with companies across the island. Pick a month, a field and how long you want to stay.
             </p>
           </div>
@@ -67,13 +73,13 @@ export default async function HomePage() {
         )}
       </Section>
 
-      <Section id="entities" title="Browse by entity" intro="The AIESEC entities in Sri Lanka that host Global Talent interns." tinted>
+      <Section id="entities" title="Browse by entity" intro="The AIESEC entities in Sri Lanka that host Global Talent interns.">
         <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
           {entities.map(({ entity, opportunities, openings }) => (
             <li key={entity.slug}>
               <Link
                 href={searchHref({ entities: [entity.slug] })}
-                className="group flex h-full flex-col gap-4 rounded-2xl border border-border bg-card p-3 pb-4 transition-[border-color,box-shadow] hover:border-brand/40 hover:shadow-[0_10px_30px_-18px_rgba(6,122,128,0.45)]"
+                className="glass-card group flex h-full flex-col gap-4 rounded-3xl p-3 pb-4"
               >
                 <EntityLogoPanel team={entity} />
                 <span className="flex items-end justify-between gap-2 px-1">
