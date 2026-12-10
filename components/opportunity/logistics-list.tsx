@@ -17,9 +17,9 @@ export function LogisticsList({ items }: { items: LogisticsItem[] }) {
         const Icon = LOGISTICS_ICON[item.key];
         const coverage = item.coverage ? COVERAGE[item.coverage] : null;
         return (
-          <li key={item.key} className="flex flex-col gap-3 rounded-2xl border border-included/20 bg-card p-4 sm:p-5">
+          <li key={item.key} className="flex flex-col gap-3 rounded-lg border border-included/20 bg-card p-4 sm:p-5">
             <div className="flex items-start gap-3">
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-included-soft text-included">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-md bg-included-soft text-included">
                 <Icon className="size-5" aria-hidden />
               </span>
               <div className="min-w-0 flex-1">

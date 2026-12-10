@@ -1,3 +1,4 @@
+import { PROGRAMMES } from "../config";
 import type { DataSettings } from "../settings";
 import { SourceUnavailableError } from "../source-error";
 
@@ -5,7 +6,8 @@ export interface ExpaConfig {
   endpoint: string;
   token: string;
   committee: number;
-  programme: number;
+  /** EXPA programme ids: 8 = Global Talent, 9 = Global Teacher. */
+  programmes: number[];
   timeoutMs: number;
 }
 
@@ -14,6 +16,7 @@ const QUERY = `query Opportunities($page: Int, $perPage: Int, $filters: Opportun
     data {
       id
       title
+      programme { id short_name_display }
       description
       location
       applications_close_date
@@ -62,14 +65,23 @@ export function expaConfig(timeoutMs: number): ExpaConfig {
     endpoint: process.env.EXPA_GRAPHQL_URL?.trim() || "https://gis-api.aiesec.org/graphql",
     token: process.env.EXPA_TOKEN?.trim() ?? "",
     committee: Number(process.env.EXPA_COMMITTEE_ID ?? 1623),
-    programme: Number(process.env.EXPA_PROGRAMME_ID ?? 8),
+    programmes: programmeIds(process.env.EXPA_PROGRAMME_IDS),
     timeoutMs,
   };
 }
 
+/** "8,9" -> [8, 9]. Defaults to both iGT programmes. */
+export function programmeIds(raw: string | undefined): number[] {
+  const ids = (raw ?? "")
+    .split(",")
+    .map((v) => Number(v.trim()))
+    .filter((n) => Number.isInteger(n) && n > 0);
+  return ids.length ? [...new Set(ids)] : Object.values(PROGRAMMES).map((p) => p.expaId);
+}
+
 type Page<T> = { data: T[]; paging: { total_pages: number } };
 
-/** Fetches every open Global Talent opportunity hosted by the configured committee from EXPA. */
+/** Fetches every open Global Talent and Global Teacher opportunity hosted by the configured committee from EXPA. */
 export async function fetchExpa(settings: DataSettings, config = expaConfig(settings.timeoutMs)): Promise<unknown[]> {
   if (!config.token) {
     throw new SourceUnavailableError("EXPA is selected as the data source but EXPA_TOKEN is not set.");
@@ -88,7 +100,7 @@ export async function fetchExpa(settings: DataSettings, config = expaConfig(sett
           variables: {
             page,
             perPage: PER_PAGE,
-            filters: { committee: config.committee, programmes: [config.programme], status: "open" },
+            filters: { committee: config.committee, programmes: config.programmes, status: "open" },
           },
         }),
         signal: AbortSignal.timeout(config.timeoutMs),

@@ -67,7 +67,7 @@ function LongList<T>({ items, render, initial = 6 }: { items: T[]; render: (item
 
 export function FilterPanel({ filters, options, counts, onChange }: FilterPanelProps) {
   return (
-    <div className="glass-card space-y-5 rounded-3xl p-5">
+    <div className="surface space-y-5 rounded-lg p-5">
       <Section title="Start month">
         <LongList
           items={options.months}
@@ -84,7 +84,7 @@ export function FilterPanel({ filters, options, counts, onChange }: FilterPanelP
         />
       </Section>
 
-      <Section title="Category">
+      <Section title="Work field">
         <LongList
           items={options.fields}
           render={(field) => (

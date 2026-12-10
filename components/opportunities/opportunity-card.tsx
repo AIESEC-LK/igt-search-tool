@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Building2, CalendarDays, CheckCircle2, Clock, MapPin, Users } from "lucide-react";
+import { Building2, CalendarDays, Check, MapPin } from "lucide-react";
 import { LOGISTICS_SHORT, salaryText } from "@/components/opportunities/labels";
 import { bandInfo } from "@/lib/data/config";
 import { type Filters, matchingSlots } from "@/lib/filters";
@@ -23,22 +23,22 @@ export function OpportunityCard({ opportunity: o, filters, returnTo, headingLeve
   const href = `/opportunities/${o.id}${returnTo ? `?back=${encodeURIComponent(returnTo)}` : ""}`;
 
   return (
-    <article className="glass-card group relative flex flex-col rounded-3xl p-6 focus-within:border-primary/50">
+    <article className="surface surface-link group relative flex flex-col rounded-lg p-5 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-            <span className="rounded-full bg-cyan-50 px-2.5 py-0.5 text-[#067a80]">{o.workField.name}</span>
-            {o.entity && <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-slate-600">{o.entity.code}</span>}
-          </div>
-          <Heading className="mt-2 text-lg leading-snug font-bold text-slate-900 group-hover:text-[#067a80]">
+        <div className="min-w-0">
+          <p className="text-xs font-medium text-muted-foreground">
+            <span className="text-primary">{o.workField.name}</span>
+            {o.entity && <> · {o.entity.name}</>}
+          </p>
+          <Heading className="mt-1 text-lg leading-snug font-semibold text-ink group-hover:text-primary">
             <Link
               href={href}
-              className="outline-none after:absolute after:inset-0 after:rounded-3xl focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-ring"
+              className="outline-none after:absolute after:inset-0 after:rounded-lg focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-ring"
             >
               {o.title}
             </Link>
           </Heading>
-          <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-slate-500">
+          <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
             <span className="inline-flex items-center gap-1.5">
               <Building2 className="size-4" aria-hidden />
               {o.companyName}
@@ -52,14 +52,14 @@ export function OpportunityCard({ opportunity: o, filters, returnTo, headingLeve
         </div>
 
         <div className="text-right">
-          <p className="text-sm font-bold text-slate-900">
-            {o.salary ? salaryText(o.salary) : <span className="font-medium text-slate-400">Salary not listed</span>}
+          <p className="text-sm font-semibold text-ink">
+            {o.salary ? salaryText(o.salary) : <span className="font-medium text-subtle">Salary not listed</span>}
           </p>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1 text-xs text-muted-foreground">
             {first ? `${bandInfo(first.band).label} · ${weeksLabel(first.weeks)}` : bands.map((b) => bandInfo(b).label).join(" / ")}
           </p>
           {first && (
-            <p className="mt-1 inline-flex items-center gap-1 text-xs text-slate-500">
+            <p className="mt-1 inline-flex items-center gap-1 text-xs text-muted-foreground">
               <CalendarDays className="size-3.5" aria-hidden />
               {formatDate(first.start)}
               {openings > 0 && ` · ${plural(openings, "opening")}`}
@@ -69,17 +69,14 @@ export function OpportunityCard({ opportunity: o, filters, returnTo, headingLeve
       </div>
 
       {o.logistics.length > 0 && (
-        <div className="mt-4 flex flex-wrap gap-2 border-t border-slate-100 pt-4">
+        <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1 border-t border-border pt-3 text-xs text-muted-foreground" aria-label="Provided">
           {o.logistics.map((key) => (
-            <span
-              key={key}
-              className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700"
-            >
-              <CheckCircle2 className="size-3.5" aria-hidden />
+            <li key={key} className="inline-flex items-center gap-1">
+              <Check className="size-3.5 text-included" aria-hidden />
               {LOGISTICS_SHORT[key]}
-            </span>
+            </li>
           ))}
-        </div>
+        </ul>
       )}
     </article>
   );

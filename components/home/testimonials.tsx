@@ -10,11 +10,11 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
         const where = [t.company, t.entity?.name].filter(Boolean).join(" · ");
         return (
           <li key={`${t.name}-${t.quote.slice(0, 20)}`}>
-            <figure className="flex h-full flex-col rounded-2xl border border-border bg-card p-6">
+            <figure className="flex h-full flex-col rounded-lg border border-border bg-card p-6">
               <Quote className="size-7 text-brand" aria-hidden />
               <blockquote className="mt-3 flex-1 text-[0.95rem] leading-relaxed text-ink">“{t.quote}”</blockquote>
               <figcaption className="mt-5 flex items-center gap-3 border-t border-border pt-4">
-                <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-full bg-accent font-semibold text-accent-foreground">
+                <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-md bg-accent font-semibold text-accent-foreground">
                   {t.name
                     .split(/\s+/)
                     .map((w) => w[0])

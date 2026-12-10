@@ -13,7 +13,7 @@ import type {
   WorkingHours,
 } from "@/types/domain";
 import { daysBetween, toISODate } from "@/lib/format";
-import { applicationUrlFor, bandFor, IGT_ENTITIES, SOURCE_COUNTRY } from "./config";
+import { applicationUrlFor, bandFor, IGT_ENTITIES, PROGRAMMES, programmeFromExpa, SOURCE_COUNTRY } from "./config";
 import { logisticsFrom, safeUrl } from "./logistics";
 import { type ParsedRawOpportunity, rawOpportunitySchema } from "./raw";
 import { clean, cleanMultiline, constant, humanize, orNull, positiveNumber, slugify } from "./text";
@@ -151,11 +151,13 @@ export function normalizeOpportunity(raw: ParsedRawOpportunity, options: Normali
   const entity = matchEntity(raw.host_lc);
   if (!entity) return `hosted by ${clean(raw.host_lc?.name) || "an unknown entity"}, which is not one of the iGT entities`;
 
-  const fieldName = clean(raw.sub_product?.name ?? raw.sub_product?.constant_name) || "Other";
+  const programme = programmeFromExpa(raw.programme?.id, raw.programme?.short_name_display);
+  const fieldName = clean(raw.sub_product?.name ?? raw.sub_product?.constant_name) || PROGRAMMES[programme].defaultField;
   const closeDate = toISODate(raw.applications_close_date);
 
   return {
     id,
+    programme,
     title: clean(raw.title),
     workField: { slug: slugify(fieldName), name: fieldName },
     company: {
@@ -180,7 +182,7 @@ export function normalizeOpportunity(raw: ParsedRawOpportunity, options: Normali
     skills: requirementsOf(raw.skills),
     backgrounds: requirementsOf(raw.backgrounds),
     logistics: logisticsFrom(raw.logistics_info),
-    applicationUrl: safeUrl(raw.application_url) ?? (options.buildApplyLinks ? applicationUrlFor(id) : null),
+    applicationUrl: safeUrl(raw.application_url) ?? (options.buildApplyLinks ? applicationUrlFor(id, programme) : null),
   };
 }
 

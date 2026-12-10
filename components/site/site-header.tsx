@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Search } from "lucide-react";
 import { BRAND } from "@/lib/brand";
 import { MobileNav, NavLinks } from "./nav-links";
+import { ThemeToggle } from "./theme-toggle";
 
 export function Wordmark() {
   return (
@@ -30,20 +31,28 @@ export function Wordmark() {
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-3 z-40 mx-auto w-full max-w-[72rem] px-4 sm:px-6">
-      <div className="glass-nav flex h-16 items-center justify-between gap-4 rounded-2xl px-4 sm:px-5">
+    <header className="sticky top-0 z-40 w-full border-b border-border bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/85">
+      {/* Programme colour: teal for Global Talent, orange for Global Teacher. */}
+      <div aria-hidden className="h-1 bg-brand" />
+      <div className="container-page flex h-16 items-center justify-between gap-4">
         <Wordmark />
-        <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-6 md:flex">
           <NavLinks />
-          <Link
-            href="/opportunities#search"
-            className="ml-2 inline-flex h-10 items-center gap-2 rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-strong"
-          >
-            <Search className="size-4" aria-hidden />
-            Search internships
-          </Link>
+          <div className="flex items-center gap-2">
+            <Link
+              href="/opportunities#search"
+              className="inline-flex h-9 items-center gap-2 rounded-md bg-primary px-3.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-strong"
+            >
+              <Search className="size-4" aria-hidden />
+              Search opportunities
+            </Link>
+            <ThemeToggle />
+          </div>
         </nav>
-        <MobileNav />
+        <div className="flex items-center gap-1 md:hidden">
+          <ThemeToggle />
+          <MobileNav />
+        </div>
       </div>
     </header>
   );

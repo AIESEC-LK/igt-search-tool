@@ -621,10 +621,10 @@
         "size": "500+ employees"
       },
       "host_lc": {
-        "id": "2186",
-        "name": "NSBM"
+        "id": "2175",
+        "name": "RUHUNA"
       },
-      "location": "Homagama, Sri Lanka",
+      "location": "Galle, Sri Lanka",
       "role_info": {
         "responsibilities": [
           "Measure and map production line steps",
@@ -1316,10 +1316,10 @@
         "summary": "A sample company used to preview this page."
       },
       "host_lc": {
-        "id": "2186",
-        "name": "NSBM"
+        "id": "2175",
+        "name": "RUHUNA"
       },
-      "location": "Colombo 05, Sri Lanka",
+      "location": "Matara, Sri Lanka",
       "role_info": {
         "responsibilities": [
           "Sketch user flows",

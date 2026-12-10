@@ -1,36 +1,58 @@
-import { Mail, MessageCircle, Send, User } from "lucide-react";
+import { Mail, MessageCircle, Phone, Send } from "lucide-react";
 import { type Person, telegramHref, whatsappHref } from "@/lib/people";
+import { cn } from "@/lib/utils";
 
-function Line({ icon: Icon, value, href, label }: { icon: typeof User; value: string | null; href?: string | null; label: string }) {
-  return (
-    <li className="flex min-w-0 items-center gap-2.5 text-sm">
-      <Icon className="size-4 shrink-0 text-primary" aria-hidden />
-      {value && <span className="sr-only">{label}: </span>}
-      {value ? (
-        href ? (
-          <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" className="truncate text-primary hover:underline">
-            {value}
-          </a>
-        ) : (
-          <span className="truncate text-ink">{value}</span>
-        )
-      ) : (
-        <span className="truncate text-subtle italic">{label} not added yet</span>
-      )}
-    </li>
-  );
-}
+const LINK = "text-primary hover:underline";
 
-/** A contact's details. Missing values show "Email not added yet" and so on so the layout stays the same while the list is filled in. */
-export function PersonDetails({ person, showTelegram = false }: { person: Person; showTelegram?: boolean }) {
+/** A contact's name, role, email and phone (with a WhatsApp link). Lines the contact sheet leaves empty are left out. */
+export function PersonDetails({ person, showTelegram = false, className }: { person: Person; showTelegram?: boolean; className?: string }) {
+  const whatsapp = person.whatsapp ? whatsappHref(person.whatsapp) : null;
+  const telegram = showTelegram && person.telegram ? telegramHref(person.telegram) : null;
+  const tel = person.whatsapp ? `tel:${person.whatsapp.replace(/[^\d+]/g, "")}` : null;
+
   return (
-    <div>
-      <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">{person.role}</p>
-      <ul className="mt-2 space-y-2">
-        <Line icon={User} label="Name" value={person.name} />
-        <Line icon={Mail} label="Email" value={person.email} href={person.email ? `mailto:${person.email}` : null} />
-        <Line icon={MessageCircle} label="WhatsApp" value={person.whatsapp} href={person.whatsapp ? whatsappHref(person.whatsapp) : null} />
-        {showTelegram && <Line icon={Send} label="Telegram" value={person.telegram ?? null} href={person.telegram ? telegramHref(person.telegram) : null} />}
+    <div className={cn("min-w-0", className)}>
+      <p className="font-semibold text-ink">{person.name ?? <span className="font-normal text-muted-foreground">Contact not added yet</span>}</p>
+      <p className="text-xs text-muted-foreground">{person.role}</p>
+      <ul className="mt-3 space-y-1.5 text-sm">
+        {person.email && (
+          <li className="flex min-w-0 items-center gap-2">
+            <Mail className="size-4 shrink-0 text-subtle" aria-hidden />
+            <span className="sr-only">Email: </span>
+            <a href={`mailto:${person.email}`} className={cn("truncate", LINK)}>
+              {person.email}
+            </a>
+          </li>
+        )}
+        {person.whatsapp && (
+          <li className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <Phone className="size-4 shrink-0 text-subtle" aria-hidden />
+            <span className="sr-only">Phone: </span>
+            {tel ? (
+              <a href={tel} className={cn("tabular-nums", LINK)}>
+                {person.whatsapp}
+              </a>
+            ) : (
+              <span className="text-ink tabular-nums">{person.whatsapp}</span>
+            )}
+            {whatsapp && (
+              <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-muted-foreground hover:text-ink hover:underline">
+                <MessageCircle className="size-3.5" aria-hidden />
+                WhatsApp
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+            )}
+          </li>
+        )}
+        {telegram && (
+          <li className="flex items-center gap-2">
+            <Send className="size-4 shrink-0 text-subtle" aria-hidden />
+            <span className="sr-only">Telegram: </span>
+            <a href={telegram} target="_blank" rel="noopener noreferrer" className={LINK}>
+              {person.telegram}
+            </a>
+          </li>
+        )}
       </ul>
     </div>
   );

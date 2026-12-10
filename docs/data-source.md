@@ -46,8 +46,9 @@ One record per internship, using EXPA's field names (`lib/data/raw.ts`). Only `i
 
 | Field | Used for |
 | --- | --- |
-| `id`, `title`, `description` | The internship |
-| `sub_product.name` | Category (work field) filter |
+| `id`, `title`, `description` | The opportunity |
+| `programme.id` / `programme.short_name_display` | Global Talent (8 / `GTa`) or Global Teacher (9 / `GTe`): the Talent / Teacher switch and the aiesec.org apply link. Missing means Global Talent |
+| `sub_product.name` | Work field filter and the month cards' work-field breakdown. Empty becomes "Other" (Talent) or "Teaching" (Teacher; EXPA never sets it for Global Teacher) |
 | `organisation.name`, `website`, `summary`, `industry`, `size` | Company section |
 | `host_lc.id` / `host_lc.name` | Entity. Records from entities that aren't one of the 7 iGT entities are left out |
 | `location` | City shown on cards (falls back to "Sri Lanka") |
@@ -74,7 +75,7 @@ A slot is shown when it starts today or later, has open places, isn't closed, an
 
 ### Logistics
 
-Built by `lib/data/logistics.ts`. An item appears only if it exists for that internship:
+Built by `lib/data/logistics.ts`. An item appears only if it exists for that opportunity:
 
 | Item | Shown when | Details shown (only if filled in) |
 | --- | --- | --- |

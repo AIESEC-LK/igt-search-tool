@@ -18,9 +18,11 @@ describe("matchEntity", () => {
     expect(matchEntity({ id: "222", name: null })?.code).toBe("CC");
     expect(matchEntity({ id: null, name: "AIESEC in Kandy" })?.code).toBe("Kandy");
     expect(matchEntity({ id: 999, name: "usj" })?.code).toBe("USJ");
+    expect(matchEntity({ id: "2175", name: "RUHUNA" })?.code).toBe("Ruhuna");
   });
   it("leaves out entities that don't run iGT", () => {
-    expect(matchEntity({ id: "2175", name: "Ruhuna" })).toBeNull();
+    expect(matchEntity({ id: "2186", name: "NSBM" })).toBeNull();
+    expect(matchEntity({ id: "5490", name: "RAJARATA" })).toBeNull();
     expect(matchEntity(null)).toBeNull();
   });
 });
@@ -111,9 +113,30 @@ describe("normalize", () => {
     expect(dataset.opportunities[0].applicationUrl).toBeNull();
   });
 
+  it("tells Global Talent from Global Teacher and links each to its own aiesec.org page", () => {
+    const { dataset } = normalize(
+      [
+        { ...base, id: 1, programme: { id: "8", short_name_display: "GTa" } },
+        { ...base, id: 2, sub_product: null, programme: { id: 9, short_name_display: "GTe" } },
+        { ...base, id: 3, sub_product: null, programme: { short_name_display: "GTe" } },
+        { ...base, id: 4, sub_product: null },
+      ],
+      options,
+    );
+    const byId = Object.fromEntries(dataset.opportunities.map((o) => [o.id, o]));
+    expect(byId["1"].programme).toBe("talent");
+    expect(byId["1"].applicationUrl).toBe("https://aiesec.org/opportunity/global-talent/1");
+    expect(byId["2"].programme).toBe("teacher");
+    expect(byId["2"].workField.name).toBe("Teaching");
+    expect(byId["2"].applicationUrl).toBe("https://aiesec.org/opportunity/global-teacher/2");
+    expect(byId["3"].programme).toBe("teacher");
+    expect(byId["4"].programme).toBe("talent");
+    expect(byId["4"].workField.name).toBe("Other");
+  });
+
   it("reports unreadable, duplicate and non-iGT records instead of showing them", () => {
     const { dataset, skipped } = normalize(
-      [base, { ...base, title: "Copy" }, { title: "No id" }, { ...base, id: 2, host_lc: { id: "2175", name: "Ruhuna" } }],
+      [base, { ...base, title: "Copy" }, { title: "No id" }, { ...base, id: 2, host_lc: { id: "2186", name: "NSBM" } }],
       options,
     );
     expect(dataset.opportunities).toHaveLength(1);
