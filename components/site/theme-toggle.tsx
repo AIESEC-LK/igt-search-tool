@@ -22,13 +22,13 @@ export function ThemeToggle({ className }: { className?: string }) {
       aria-label="Switch between light and dark mode"
       title="Light / dark mode"
       className={cn(
-        "inline-flex size-10 shrink-0 items-center justify-center rounded-full text-ink transition-colors hover:bg-muted hover:text-primary",
+        "inline-flex size-9 shrink-0 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors hover:bg-muted hover:text-ink",
         className,
       )}
     >
       {/* Both icons are rendered and CSS picks one, so the button matches the theme before any script runs. */}
-      <Moon className="size-[1.15rem] dark:hidden" aria-hidden />
-      <Sun className="hidden size-[1.15rem] dark:block" aria-hidden />
+      <Moon className="size-4 dark:hidden" aria-hidden />
+      <Sun className="hidden size-4 dark:block" aria-hidden />
     </button>
   );
 }

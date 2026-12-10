@@ -10,6 +10,7 @@ import { LogisticsList } from "@/components/opportunity/logistics-list";
 import { ShowMoreList } from "@/components/opportunity/show-more-list";
 import { SlotsTable } from "@/components/opportunity/slots-table";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
+import { ProgrammeTheme } from "@/components/site/programme-theme";
 import { SampleNotice } from "@/components/states/sample-notice";
 import { SourceUnavailable } from "@/components/states/source-unavailable";
 import { bandInfo, PAY_FREQUENCY_LABEL, PROGRAMMES } from "@/lib/data/config";
@@ -29,7 +30,7 @@ export async function generateMetadata({ params }: PageProps<"/opportunities/[op
 }
 
 function ApplyButton({ opportunity, isSample, className }: { opportunity: Opportunity; isSample: boolean; className?: string }) {
-  const base = `inline-flex h-12 items-center justify-center gap-2 rounded-xl px-6 font-semibold ${className ?? ""}`;
+  const base = `inline-flex h-11 items-center justify-center gap-2 rounded-md px-6 font-semibold ${className ?? ""}`;
   if (!opportunity.applicationUrl) {
     return (
       <span role="link" aria-disabled="true" className={`${base} cursor-not-allowed bg-muted text-muted-foreground`} title={isSample ? "Sample listing" : "No application link yet"}>
@@ -38,7 +39,7 @@ function ApplyButton({ opportunity, isSample, className }: { opportunity: Opport
     );
   }
   return (
-    <a href={opportunity.applicationUrl} target="_blank" rel="noopener noreferrer" className={`${base} bg-gradient-to-r from-[#0cb9c1] to-[#067a80] text-white shadow-md shadow-cyan-500/20 transition hover:scale-[1.01]`}>
+    <a href={opportunity.applicationUrl} target="_blank" rel="noopener noreferrer" className={`${base} bg-primary text-primary-foreground transition-colors hover:bg-primary-strong`}>
       Apply now
       <ExternalLink className="size-4" aria-hidden />
       <span className="sr-only">(opens in a new tab)</span>
@@ -48,8 +49,8 @@ function ApplyButton({ opportunity, isSample, className }: { opportunity: Opport
 
 function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
-    <section aria-labelledby={id} className="glass-card scroll-mt-28 rounded-3xl p-6 sm:p-7">
-      <h2 id={id} className="mb-4 text-xl font-bold text-ink">
+    <section aria-labelledby={id} className="surface scroll-mt-28 rounded-lg p-6 sm:p-7">
+      <h2 id={id} className="mb-4 text-lg font-semibold text-ink">
         {title}
       </h2>
       {children}
@@ -66,12 +67,14 @@ function RequirementList({ title, items }: { title: string; items: Requirement[]
   return (
     <div>
       <SubHeading>{title}</SubHeading>
-      <ul className="flex flex-wrap gap-2">
+      <ul className="divide-y divide-border rounded-md border border-border text-sm">
         {items.map((r) => (
-          <li key={r.name} className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1.5 text-sm text-ink">
-            <span className="font-medium">{r.name}</span>
-            {r.level && <span className="text-muted-foreground">· {r.level}</span>}
-            <span className={r.required ? "text-xs font-semibold text-primary" : "text-xs text-muted-foreground"}>{r.required ? "Required" : "Preferred"}</span>
+          <li key={r.name} className="flex items-center justify-between gap-4 px-3.5 py-2.5">
+            <span className="text-ink">
+              {r.name}
+              {r.level && <span className="text-muted-foreground"> · {r.level}</span>}
+            </span>
+            <span className={r.required ? "text-xs font-medium text-ink" : "text-xs text-muted-foreground"}>{r.required ? "Required" : "Preferred"}</span>
           </li>
         ))}
       </ul>
@@ -121,8 +124,9 @@ export default async function OpportunityPage({ params, searchParams }: PageProp
 
   return (
     <div className="pb-24 lg:pb-0">
+      <ProgrammeTheme programme={o.programme} />
       {dataset.isSample && <SampleNotice />}
-      <div className="border-b border-border bg-gradient-to-b from-accent/60 to-paper">
+      <div className="border-b border-border bg-card">
         <div className="container-page py-6 sm:py-10">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Opportunities", href: resultsHref }, { label: o.title }]} />
@@ -133,16 +137,18 @@ export default async function OpportunityPage({ params, searchParams }: PageProp
               </Link>
             )}
           </div>
-          <ul className="mt-6 flex flex-wrap gap-1.5 text-xs" aria-label="Programme, work field and length">
-            <li className="rounded-md bg-primary px-2 py-1 font-semibold text-primary-foreground">{PROGRAMMES[o.programme].name}</li>
-            <li className="rounded-md bg-card px-2 py-1 font-semibold text-accent-foreground ring-1 ring-brand/30">{o.workField.name}</li>
+          <p className="mt-6 text-sm font-medium text-muted-foreground">
+            <span className="text-primary">{PROGRAMMES[o.programme].name}</span>
+            <span aria-hidden> · </span>
+            {o.workField.name}
             {bands.map((b) => (
-              <li key={b} className="rounded-md bg-card px-2 py-1 font-medium text-ink ring-1 ring-border">
-                {bandInfo(b).label} · {bandInfo(b).range}
-              </li>
+              <span key={b}>
+                <span aria-hidden> · </span>
+                {bandInfo(b).label} ({bandInfo(b).range})
+              </span>
             ))}
-          </ul>
-          <h1 className="mt-3 text-3xl leading-tight font-semibold text-ink sm:text-[2.6rem]">{o.title}</h1>
+          </p>
+          <h1 className="mt-2 text-3xl leading-tight font-semibold text-ink sm:text-4xl">{o.title}</h1>
           <p className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-muted-foreground">
             <span className="inline-flex items-center gap-1.5">
               <Building2 className="size-4" aria-hidden />
@@ -164,11 +170,11 @@ export default async function OpportunityPage({ params, searchParams }: PageProp
         </div>
       </div>
 
-      <nav aria-label="On this page" className="sticky top-[5.25rem] z-30 border-b border-border/80 bg-card/90 backdrop-blur-xl">
+      <nav aria-label="On this page" className="sticky top-[4.25rem] z-30 border-b border-border bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/85">
         <ul className="container-page flex gap-1 overflow-x-auto py-2 text-sm font-medium">
           {nav.map((n) => (
             <li key={n.id}>
-              <a href={`#${n.id}`} className="block rounded-full px-3 py-1.5 whitespace-nowrap text-muted-foreground hover:bg-muted hover:text-ink">
+              <a href={`#${n.id}`} className="block border-b-2 border-transparent px-3 py-2.5 whitespace-nowrap text-muted-foreground hover:border-brand hover:text-ink">
                 {n.label}
               </a>
             </li>
@@ -202,19 +208,19 @@ export default async function OpportunityPage({ params, searchParams }: PageProp
                   <SubHeading>Working hours</SubHeading>
                   <dl className="grid gap-3 sm:grid-cols-3">
                     {hours.hoursPerWeek && (
-                      <div className="rounded-xl bg-muted/70 px-4 py-3">
+                      <div className="rounded-md bg-muted/70 px-4 py-3">
                         <dt className="text-xs text-muted-foreground">Per week</dt>
                         <dd className="font-semibold text-ink">{plural(hours.hoursPerWeek, "hour")}</dd>
                       </div>
                     )}
                     {hours.daysPerWeek && (
-                      <div className="rounded-xl bg-muted/70 px-4 py-3">
+                      <div className="rounded-md bg-muted/70 px-4 py-3">
                         <dt className="text-xs text-muted-foreground">Days</dt>
                         <dd className="font-semibold text-ink">{plural(hours.daysPerWeek, "day")} a week</dd>
                       </div>
                     )}
                     {hours.schedule && (
-                      <div className="rounded-xl bg-muted/70 px-4 py-3">
+                      <div className="rounded-md bg-muted/70 px-4 py-3">
                         <dt className="text-xs text-muted-foreground">Daily hours</dt>
                         <dd className="font-semibold text-ink">{hours.schedule}</dd>
                       </div>
@@ -228,7 +234,7 @@ export default async function OpportunityPage({ params, searchParams }: PageProp
 
           <Section id="salary" title="Salary">
             {o.salary ? (
-              <div className="grid gap-3 rounded-2xl border border-border bg-card p-5 sm:grid-cols-3">
+              <div className="grid gap-3 rounded-lg border border-border bg-card p-5 sm:grid-cols-3">
                 <div>
                   <p className="text-sm text-muted-foreground">Amount</p>
                   <p className="mt-1 text-3xl font-semibold text-ink tabular-nums">{o.salary.amount.toLocaleString("en-GB")}</p>
@@ -243,7 +249,7 @@ export default async function OpportunityPage({ params, searchParams }: PageProp
                 </div>
               </div>
             ) : (
-              <p className="flex gap-3 rounded-2xl border border-dashed border-input bg-card p-5 text-sm text-muted-foreground">
+              <p className="flex gap-3 rounded-lg border border-dashed border-input bg-card p-5 text-sm text-muted-foreground">
                 <Wallet className="mt-0.5 size-5 shrink-0" aria-hidden />
                 No salary is listed. Ask the entity what the allowance is.
               </p>
@@ -258,7 +264,7 @@ export default async function OpportunityPage({ params, searchParams }: PageProp
             {o.slots.length ? (
               <SlotsTable slots={o.slots} />
             ) : (
-              <p className="rounded-2xl border border-dashed border-input bg-card p-5 text-sm text-muted-foreground">No upcoming slots are listed. Contact the entity for dates.</p>
+              <p className="rounded-lg border border-dashed border-input bg-card p-5 text-sm text-muted-foreground">No upcoming slots are listed. Contact the entity for dates.</p>
             )}
             {o.applicationsClose && (
               <p className="mt-3 text-sm text-muted-foreground">Applications for this opportunity close on {formatDate(o.applicationsClose)}.</p>
@@ -294,9 +300,9 @@ export default async function OpportunityPage({ params, searchParams }: PageProp
             </Section>
 
           <Section id="company" title="Company">
-            <div className="space-y-4 rounded-2xl border border-border bg-card p-5">
+            <div className="space-y-4 rounded-lg border border-border bg-card p-5">
               <div className="flex items-start gap-3">
-                <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-accent text-accent-foreground">
+                <span className="flex size-12 shrink-0 items-center justify-center rounded-md bg-accent text-accent-foreground">
                   <Building2 className="size-6" aria-hidden />
                 </span>
                 <div className="min-w-0">
@@ -318,8 +324,8 @@ export default async function OpportunityPage({ params, searchParams }: PageProp
           </Section>
         </div>
 
-        <aside className="order-first lg:sticky lg:top-36 lg:order-none lg:self-start" aria-label="Summary">
-          <div className="glass-panel space-y-5 rounded-3xl p-6">
+        <aside className="order-first lg:sticky lg:top-32 lg:order-none lg:self-start" aria-label="Summary">
+          <div className="surface space-y-5 rounded-lg p-6">
             <dl className="space-y-4 text-sm">
               <Fact icon={Wallet} label="Salary">
                 {o.salary ? salaryText(o.salary) : <span className="font-normal text-muted-foreground">Not listed</span>}
@@ -367,7 +373,7 @@ export default async function OpportunityPage({ params, searchParams }: PageProp
               <div className="space-y-3 border-t border-border pt-5">
                 <p className="text-sm font-semibold text-ink">Questions? Ask {o.entity.name}</p>
                 {contact && hasDetails(contact.lcvp) ? (
-                  <PersonDetails person={contact.lcvp} />
+                  <PersonDetails person={contact.lcvp} className="mt-3" />
                 ) : (
                   <p className="text-sm text-muted-foreground">
                     Their iGT contact hasn&rsquo;t been added yet.{" "}

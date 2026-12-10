@@ -8,7 +8,7 @@ export function SlotsTable({ slots }: { slots: Slot[] }) {
     <>
       <ul className="space-y-3 sm:hidden">
         {slots.map((s) => (
-          <li key={s.id} className="rounded-2xl border border-border bg-card p-4 text-sm">
+          <li key={s.id} className="rounded-lg border border-border bg-card p-4 text-sm">
             <p className="font-semibold text-ink">
               {formatDate(s.start)} – {formatDate(s.end)}
             </p>
@@ -19,7 +19,7 @@ export function SlotsTable({ slots }: { slots: Slot[] }) {
           </li>
         ))}
       </ul>
-      <div className="hidden overflow-hidden rounded-2xl border border-border sm:block">
+      <div className="hidden overflow-hidden rounded-lg border border-border sm:block">
         <table className="w-full text-sm">
           <caption className="sr-only">Upcoming slots</caption>
           <thead className="bg-paper text-left text-muted-foreground">

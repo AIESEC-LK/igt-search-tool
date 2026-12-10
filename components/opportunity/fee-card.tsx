@@ -6,7 +6,7 @@ import type { Fee } from "@/types/domain";
 export function FeeCard({ fee }: { fee: Fee | null }) {
   if (!fee) {
     return (
-      <div className="flex gap-3 rounded-2xl border border-dashed border-input bg-card p-5">
+      <div className="flex gap-3 rounded-lg border border-dashed border-input bg-card p-5">
         <Receipt className="mt-0.5 size-5 shrink-0 text-muted-foreground" aria-hidden />
         <p className="text-sm text-muted-foreground">No participation fee is listed. Check with the entity before you apply.</p>
       </div>
@@ -14,7 +14,7 @@ export function FeeCard({ fee }: { fee: Fee | null }) {
   }
   const hasDetails = fee.breakdown.length > 0 || fee.note;
   return (
-    <div className="rounded-2xl border border-border bg-card p-5">
+    <div className="rounded-lg border border-border bg-card p-5">
       <p className="text-sm text-muted-foreground">Participation fee</p>
       <p className="mt-1 text-3xl font-semibold text-ink tabular-nums">{formatMoney(fee)}</p>
       {hasDetails && (

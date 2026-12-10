@@ -15,29 +15,26 @@ type ProgrammeSwitchProps = {
   | { onChange: (programme: Programme) => void; hrefs?: never }
 );
 
-/** Talent / Teacher switch: iGT lists Global Talent (iGTa) and Global Teacher (iGTe) one at a time. */
+/**
+ * Talent / Teacher switch: iGT lists Global Talent (iGTa) and Global Teacher (iGTe) one at a time.
+ * The chosen side is filled with the site's current programme colour; each side carries its own colour as a dot.
+ */
 export function ProgrammeSwitch({ value, counts, className, hrefs, onChange }: ProgrammeSwitchProps) {
   return (
-    <div role="group" aria-label="Programme" className={cn("inline-flex rounded-full border border-border bg-card/85 p-1 shadow-sm backdrop-blur", className)}>
+    <div role="group" aria-label="Programme" className={cn("inline-flex rounded-lg border border-border bg-card p-1", className)}>
       {PROGRAMME_KEYS.map((key) => {
         const active = key === value;
         const info = PROGRAMMES[key];
         const classes = cn(
-          "inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors sm:px-5",
-          active ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground hover:text-ink",
+          "inline-flex h-9 items-center gap-2 rounded-md px-3.5 text-sm font-semibold transition-colors sm:px-4",
+          active ? "bg-brand text-brand-foreground" : "text-muted-foreground hover:bg-muted hover:text-ink",
         );
         const content = (
           <>
+            {!active && <span aria-hidden className="size-2 rounded-full" style={{ backgroundColor: info.colour }} />}
             {info.name}
             {counts && (
-              <span
-                className={cn(
-                  "rounded-full px-1.5 text-xs leading-5 tabular-nums",
-                  active ? "bg-primary-foreground/20 text-primary-foreground" : "bg-muted text-muted-foreground",
-                )}
-              >
-                {counts[key]}
-              </span>
+              <span className={cn("text-xs font-medium tabular-nums", active ? "text-brand-foreground/75" : "text-subtle")}>{counts[key]}</span>
             )}
           </>
         );

@@ -9,10 +9,10 @@ export default function NotFound() {
         <h1 className="mt-4 text-3xl font-semibold text-ink">We couldn&rsquo;t find that page</h1>
         <p className="mt-3 text-muted-foreground">The opportunity may no longer be listed, or the link may be mistyped.</p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <Link href="/opportunities" className="inline-flex h-11 items-center rounded-xl bg-primary px-5 font-semibold text-primary-foreground">
+          <Link href="/opportunities" className="inline-flex h-11 items-center rounded-md bg-primary px-5 font-semibold text-primary-foreground">
             Search opportunities
           </Link>
-          <Link href="/" className="inline-flex h-11 items-center rounded-xl border border-input px-5 font-semibold text-ink">
+          <Link href="/" className="inline-flex h-11 items-center rounded-md border border-input px-5 font-semibold text-ink">
             Go home
           </Link>
         </div>

@@ -42,7 +42,7 @@ export function EntityMark({ team, size, className }: { team: Team; size: number
 export function EntityLogoPanel({ team, className }: { team: Team; className?: string }) {
   const { logo, logoOnDark } = branding(team);
   return (
-    <span className={cn("flex h-28 items-center justify-center rounded-xl px-4", logoOnDark ? "bg-[#111827]" : "bg-white ring-1 ring-border", className)}>
+    <span className={cn("flex h-28 items-center justify-center rounded-md px-4", logoOnDark ? "bg-[#111827]" : "bg-white ring-1 ring-border", className)}>
       {logo ? (
         <Image src={logo} alt={team.name} width={320} height={160} sizes="200px" className="max-h-20 w-auto max-w-full object-contain" />
       ) : (

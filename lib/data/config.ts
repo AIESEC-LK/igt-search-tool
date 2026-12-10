@@ -77,6 +77,8 @@ export interface ProgrammeInfo {
   aiesecPath: string;
   /** Work field used when EXPA gives none (Global Teacher positions never have one). */
   defaultField: string;
+  /** The programme's own colour (AIESEC brand), used for its marker on the switch. The theme lives in app/globals.css. */
+  colour: string;
 }
 
 /** iGT is split into Global Talent (iGTa) and Global Teacher (iGTe). Talent comes first and is the default. */
@@ -89,6 +91,7 @@ export const PROGRAMMES: Record<Programme, ProgrammeInfo> = {
     noun: "internship",
     aiesecPath: "global-talent",
     defaultField: "Other",
+    colour: "#0cb9c1",
   },
   teacher: {
     key: "teacher",
@@ -98,6 +101,7 @@ export const PROGRAMMES: Record<Programme, ProgrammeInfo> = {
     noun: "teaching role",
     aiesecPath: "global-teacher",
     defaultField: "Teaching",
+    colour: "#f48924",
   },
 };
 

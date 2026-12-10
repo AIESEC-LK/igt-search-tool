@@ -4,8 +4,9 @@ import { EntityLogoPanel } from "@/components/entities/entity-logo";
 import { HeroSearch } from "@/components/home/hero-search";
 import { MonthCard } from "@/components/home/month-card";
 import { Testimonials } from "@/components/home/testimonials";
-import { SampleNotice } from "@/components/states/sample-notice";
 import { ProgrammeSwitch } from "@/components/site/programme-switch";
+import { ProgrammeTheme } from "@/components/site/programme-theme";
+import { SampleNotice } from "@/components/states/sample-notice";
 import { SourceUnavailable } from "@/components/states/source-unavailable";
 import { PROGRAMME_KEYS, PROGRAMMES } from "@/lib/data/config";
 import { loadDataset } from "@/lib/data/load";
@@ -17,11 +18,11 @@ import type { Programme } from "@/types/domain";
 
 const HERO: Record<Programme, { title: string; intro: string }> = {
   talent: {
-    title: "Find your internship in",
+    title: "Find your internship in Sri Lanka",
     intro: "Paid professional internships with companies across the island. Pick a month, a work field and how long you want to stay.",
   },
   teacher: {
-    title: "Find your teaching role in",
+    title: "Find your teaching role in Sri Lanka",
     intro: "Teach at schools and institutes across the island. Pick a month and how long you want to stay.",
   },
 };
@@ -40,26 +41,15 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
 
   return (
     <>
+      <ProgrammeTheme programme={programme} />
       {dataset.isSample && <SampleNotice />}
-      <section className="relative pt-10 pb-8 sm:pt-14 sm:pb-12">
-        <div className="container-page">
-          <div className="mx-auto max-w-3xl text-center">
-            <span className="inline-flex items-center gap-2 rounded-full border border-brand/30 bg-card/80 px-4 py-1.5 text-xs font-semibold tracking-wide text-primary shadow-sm backdrop-blur">
-              <span className="size-1.5 rounded-full bg-brand" aria-hidden />
-              AIESEC {info.name} · Sri Lanka
-            </span>
-            <h1 className="mt-4 text-[2.4rem] leading-[1.08] font-semibold text-ink sm:text-5xl lg:text-[3.5rem]">
-              {HERO[programme].title}{" "}
-              <span className="bg-gradient-to-r from-[#0cb9c1] to-[#067a80] bg-clip-text text-transparent">
-                Sri Lanka.
-              </span>
-            </h1>
-            <p className="mx-auto mt-4 max-w-xl text-lg text-muted-foreground">
-              {HERO[programme].intro}
-            </p>
-            <ProgrammeSwitch value={programme} counts={counts} hrefs={homeHrefs} className="mt-7" />
-          </div>
-          <div className="mt-8">
+      <section className="border-b border-border bg-card">
+        <div className="container-page py-12 sm:py-16">
+          <p className="text-sm font-semibold text-primary">AIESEC in Sri Lanka · {info.name}</p>
+          <h1 className="mt-3 max-w-3xl text-4xl leading-tight font-semibold text-ink sm:text-5xl">{HERO[programme].title}</h1>
+          <p className="mt-4 max-w-2xl text-lg text-muted-foreground">{HERO[programme].intro}</p>
+          <ProgrammeSwitch value={programme} counts={counts} hrefs={homeHrefs} className="mt-8" />
+          <div className="mt-4">
             <HeroSearch key={programme} programme={programme} options={filterOptions(dataset)} />
           </div>
         </div>
@@ -85,7 +75,7 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
             ))}
           </ul>
         ) : (
-          <p className="flex items-center gap-2.5 rounded-2xl border border-dashed border-input p-6 text-muted-foreground">
+          <p className="flex items-center gap-2.5 rounded-lg border border-dashed border-input p-6 text-muted-foreground">
             <CalendarDays className="size-5" aria-hidden />
             No upcoming slots are listed right now. Check back soon.
           </p>
@@ -98,7 +88,7 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
             <li key={entity.slug}>
               <Link
                 href={searchHref({ programme, entities: [entity.slug] })}
-                className="glass-card group flex h-full flex-col gap-4 rounded-3xl p-3 pb-4"
+                className="surface surface-link group flex h-full flex-col gap-3 rounded-lg p-3 pb-4"
               >
                 <EntityLogoPanel team={entity} />
                 <span className="flex items-end justify-between gap-2 px-1">
@@ -109,7 +99,7 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
                       {openings > 0 && ` · ${plural(openings, "opening")}`}
                     </span>
                   </span>
-                  <ArrowRight className="mb-0.5 size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" aria-hidden />
+                  <ArrowRight className="mb-0.5 size-4 shrink-0 text-subtle group-hover:text-primary" aria-hidden />
                 </span>
               </Link>
             </li>
@@ -118,7 +108,7 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
       </Section>
 
       {quotes.length > 0 && (
-        <Section id="testimonials" title="From past interns" intro="What Global Talent interns say about their time in Sri Lanka.">
+        <Section id="testimonials" title="From past exchange participants" intro={`What ${info.name} participants say about their time in Sri Lanka.`}>
           <Testimonials items={quotes} />
         </Section>
       )}
@@ -130,26 +120,24 @@ function Section({
   id,
   title,
   intro,
-  tinted,
   action,
   children,
 }: {
   id: string;
   title: string;
   intro?: string;
-  tinted?: boolean;
   action?: React.ReactNode;
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-heading`} className={`scroll-mt-20 py-16 sm:py-20 ${tinted ? "border-y border-border bg-paper" : ""}`}>
+    <section id={id} aria-labelledby={`${id}-heading`} className="scroll-mt-24 py-14 sm:py-16">
       <div className="container-page">
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h2 id={`${id}-heading`} className="text-3xl font-semibold text-ink">
+            <h2 id={`${id}-heading`} className="text-2xl font-semibold text-ink">
               {title}
             </h2>
-            {intro && <p className="mt-2 max-w-2xl text-muted-foreground">{intro}</p>}
+            {intro && <p className="mt-1.5 max-w-2xl text-muted-foreground">{intro}</p>}
           </div>
           {action}
         </div>

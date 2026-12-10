@@ -14,7 +14,7 @@ const QUICK_LINKS = [
 /** Mirrors the aiesec.lk footer: about text, quick links, contact details and socials. */
 export function SiteFooter() {
   return (
-    <footer className="mt-20 border-t border-border bg-gradient-to-br from-paper via-card to-paper">
+    <footer className="mt-16 border-t border-border bg-card">
       <div className="container-page py-14">
         <div className="flex flex-col justify-between gap-12 lg:flex-row">
           <div className="max-w-md space-y-4">
@@ -33,9 +33,9 @@ export function SiteFooter() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`AIESEC in Sri Lanka on ${s.label}`}
-                    className="flex size-10 items-center justify-center rounded-full bg-muted text-ink transition-all duration-300 hover:scale-110 hover:bg-brand hover:text-white"
+                    className="flex size-9 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors hover:border-brand hover:text-ink"
                   >
-                    <svg viewBox={s.viewBox} className="size-5" fill="currentColor" aria-hidden>
+                    <svg viewBox={s.viewBox} className="size-4" fill="currentColor" aria-hidden>
                       <path d={s.path} />
                     </svg>
                   </a>

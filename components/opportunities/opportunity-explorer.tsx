@@ -5,6 +5,7 @@ import { ChevronDown, Search, SearchX, SlidersHorizontal, X } from "lucide-react
 import { FilterPanel } from "@/components/opportunities/filter-panel";
 import { OpportunityCard } from "@/components/opportunities/opportunity-card";
 import { ProgrammeSwitch } from "@/components/site/programme-switch";
+import { ProgrammeTheme } from "@/components/site/programme-theme";
 import { Sheet, SheetClose, SheetContent, SheetFooter, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { bandInfo, PROGRAMMES } from "@/lib/data/config";
 import { applyFilters, countActiveFilters, DEFAULT_FILTERS, facetCounts, type Filters, SORTS, type SortKey, toSearchParams } from "@/lib/filters";
@@ -89,8 +90,9 @@ export function OpportunityExplorer({ opportunities, entities, programmeCounts, 
 
   return (
     <div>
-      <ProgrammeSwitch value={filters.programme} counts={programmeCounts} onChange={switchProgramme} className="mb-5" />
-      <div id="search" className="scroll-mt-24 rounded-3xl border border-border bg-card p-4 shadow-[0_8px_30px_-20px_rgba(27,36,48,0.35)] sm:p-5">
+      <ProgrammeTheme programme={filters.programme} />
+      <ProgrammeSwitch value={filters.programme} counts={programmeCounts} onChange={switchProgramme} className="mb-4" />
+      <div id="search" className="surface scroll-mt-24 rounded-lg p-4 sm:p-5">
         <form
           role="search"
           onSubmit={(e) => {
@@ -101,11 +103,11 @@ export function OpportunityExplorer({ opportunities, entities, programmeCounts, 
           className="flex gap-3"
         >
           <div className="min-w-0 flex-1">
-            <label htmlFor="keyword" className="mb-1.5 block text-sm font-semibold text-ink">
+            <label htmlFor="keyword" className="mb-1.5 block text-xs font-medium text-muted-foreground">
               What are you looking for?
             </label>
             <div className="relative">
-              <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
+              <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-subtle" aria-hidden />
               <input
                 id="keyword"
                 type="search"
@@ -115,13 +117,13 @@ export function OpportunityExplorer({ opportunities, entities, programmeCounts, 
                   setLimit(PAGE_SIZE);
                 }}
                 placeholder={filters.programme === "teacher" ? "Try “English”, “science”, a school or a city" : "Try “marketing”, “React”, a company or a city"}
-                className="h-12 w-full rounded-xl border border-input bg-card pr-3 pl-10 text-[0.95rem] text-ink shadow-xs placeholder:text-subtle focus-visible:border-primary"
+                className="h-11 w-full rounded-md border border-input bg-card pr-3 pl-9 text-sm text-ink placeholder:text-subtle hover:border-subtle focus-visible:border-primary"
               />
             </div>
           </div>
           <button
             type="submit"
-            className="hidden h-12 items-center justify-center gap-2 self-end rounded-xl bg-primary px-6 font-semibold text-primary-foreground hover:bg-primary-strong sm:inline-flex"
+            className="hidden h-11 items-center justify-center gap-2 self-end rounded-md bg-primary px-6 text-sm font-semibold text-primary-foreground hover:bg-primary-strong sm:inline-flex"
           >
             Search
           </button>
@@ -154,21 +156,21 @@ export function OpportunityExplorer({ opportunities, entities, programmeCounts, 
             </div>
             <div className="flex items-center gap-2">
               <Sheet>
-                <SheetTrigger className="inline-flex h-11 items-center gap-2 rounded-xl border border-input bg-card px-4 text-sm font-semibold text-ink shadow-xs lg:hidden">
+                <SheetTrigger className="inline-flex h-10 items-center gap-2 rounded-md border border-input bg-card px-3.5 text-sm font-medium text-ink lg:hidden">
                   <SlidersHorizontal className="size-4" aria-hidden />
                   Filters
-                  {activeCount > 0 && <span className="rounded-full bg-primary px-1.5 text-xs leading-5 text-primary-foreground">{activeCount}</span>}
+                  {activeCount > 0 && <span className="rounded-sm bg-primary px-1.5 text-xs leading-5 text-primary-foreground">{activeCount}</span>}
                 </SheetTrigger>
-                <SheetContent side="bottom" className="max-h-[88dvh] rounded-t-3xl bg-card" showCloseButton>
+                <SheetContent side="bottom" className="max-h-[88dvh] rounded-t-xl bg-card" showCloseButton>
                   <SheetHeader className="border-b border-border">
                     <SheetTitle className="font-heading text-lg">Filters</SheetTitle>
                   </SheetHeader>
                   <div className="overflow-y-auto px-4 pb-2">{panel}</div>
                   <SheetFooter className="flex-row border-t border-border">
-                    <button type="button" onClick={clearAll} className="h-12 flex-1 rounded-xl border border-input font-semibold text-ink">
+                    <button type="button" onClick={clearAll} className="h-11 flex-1 rounded-md border border-input font-semibold text-ink">
                       Clear all
                     </button>
-                    <SheetClose className="h-12 flex-[1.4] rounded-xl bg-primary font-semibold text-primary-foreground">
+                    <SheetClose className="h-11 flex-[1.4] rounded-md bg-primary font-semibold text-primary-foreground">
                       Show {plural(results.length, "result")}
                     </SheetClose>
                   </SheetFooter>
@@ -181,7 +183,7 @@ export function OpportunityExplorer({ opportunities, entities, programmeCounts, 
                   aria-haspopup="listbox"
                   aria-expanded={sortOpen}
                   onClick={() => setSortOpen((v) => !v)}
-                  className="inline-flex h-11 items-center gap-2 rounded-2xl border border-border bg-card/90 px-4 text-sm font-medium text-ink shadow-xs transition hover:border-brand"
+                  className="inline-flex h-10 items-center gap-2 rounded-md border border-input bg-card px-3.5 text-sm font-medium text-ink transition-colors hover:border-subtle"
                 >
                   <span>Sort: {SORTS.find((s) => s.value === filters.sort)?.label}</span>
                   <ChevronDown className={`size-4 text-subtle transition-transform ${sortOpen ? "rotate-180" : ""}`} aria-hidden />
@@ -190,7 +192,7 @@ export function OpportunityExplorer({ opportunities, entities, programmeCounts, 
                   <ul
                     role="listbox"
                     aria-labelledby="sort"
-                    className="absolute right-0 z-30 mt-2 w-52 overflow-hidden rounded-2xl border border-border bg-card p-1.5 shadow-xl"
+                    className="absolute right-0 z-30 mt-1 w-52 overflow-hidden rounded-md border border-border bg-popover p-1 shadow-lg"
                   >
                     {SORTS.map((s) => {
                       const active = filters.sort === s.value;
@@ -202,7 +204,7 @@ export function OpportunityExplorer({ opportunities, entities, programmeCounts, 
                               update({ sort: s.value as SortKey });
                               setSortOpen(false);
                             }}
-                            className={`flex w-full items-center rounded-xl px-3 py-2 text-left text-sm font-medium transition ${
+                            className={`flex w-full items-center rounded-sm px-2.5 py-2 text-left text-sm transition-colors ${
                               active
                                 ? "bg-accent text-primary"
                                 : "text-ink hover:bg-muted"
@@ -226,7 +228,7 @@ export function OpportunityExplorer({ opportunities, entities, programmeCounts, 
                   <button
                     type="button"
                     onClick={chip.remove}
-                    className="inline-flex h-8 items-center gap-1.5 rounded-full border border-border bg-card pr-2 pl-3 text-sm text-ink hover:border-primary/40"
+                    className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border bg-card pr-2 pl-2.5 text-sm text-ink hover:border-subtle"
                     aria-label={`Remove filter: ${chip.label}`}
                   >
                     {chip.label}
@@ -243,17 +245,17 @@ export function OpportunityExplorer({ opportunities, entities, programmeCounts, 
           )}
 
           {results.length === 0 ? (
-            <div className="mt-6 rounded-3xl border border-dashed border-input bg-card/60 px-6 py-14 text-center">
+            <div className="mt-6 rounded-lg border border-dashed border-input bg-card px-6 py-14 text-center">
               <SearchX className="mx-auto size-8 text-muted-foreground" aria-hidden />
               <p className="mt-3 font-heading text-xl font-semibold text-ink">No opportunities match all of that</p>
               <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">Try another month, fewer filters or a different word.</p>
-              <button type="button" onClick={clearAll} className="mt-5 h-10 rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground">
+              <button type="button" onClick={clearAll} className="mt-5 h-10 rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground hover:bg-primary-strong">
                 Clear all filters
               </button>
             </div>
           ) : (
             <>
-              <ul className="mt-6 grid gap-4">
+              <ul className="mt-5 grid gap-3">
                 {results.slice(0, limit).map((o) => (
                   <li key={o.id}>
                     <OpportunityCard opportunity={o} filters={live} returnTo={returnTo} />
@@ -265,7 +267,7 @@ export function OpportunityExplorer({ opportunities, entities, programmeCounts, 
                   <button
                     type="button"
                     onClick={() => setLimit((l) => l + PAGE_SIZE)}
-                    className="h-12 rounded-xl border border-input bg-card px-6 font-semibold text-ink shadow-xs hover:border-primary/40"
+                    className="h-11 rounded-md border border-input bg-card px-6 text-sm font-semibold text-ink hover:border-subtle"
                   >
                     Show {Math.min(PAGE_SIZE, results.length - limit)} more
                   </button>

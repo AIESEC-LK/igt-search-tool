@@ -21,23 +21,27 @@ function isActive(pathname: string, href: string) {
 export function NavLinks() {
   const pathname = usePathname();
   return (
-    <div className="flex items-center gap-1 rounded-xl bg-muted p-1">
-      {LINKS.map((link) => (
-        <Link
-          key={link.href}
-          href={link.href}
-          aria-current={isActive(pathname, link.href) ? "page" : undefined}
-          className={cn(
-            "rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all duration-200",
-            isActive(pathname, link.href)
-              ? "bg-card text-primary shadow-sm"
-              : "text-muted-foreground hover:text-ink",
-          )}
-        >
-          {link.label}
-        </Link>
-      ))}
-    </div>
+    <ul className="flex items-center gap-6">
+      {LINKS.map((link) => {
+        const active = isActive(pathname, link.href);
+        return (
+          <li key={link.href}>
+            <Link
+              href={link.href}
+              aria-current={active ? "page" : undefined}
+              className={cn(
+                "relative inline-flex h-16 items-center text-sm font-medium transition-colors",
+                active
+                  ? "text-ink after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-brand"
+                  : "text-muted-foreground hover:text-ink",
+              )}
+            >
+              {link.label}
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
@@ -47,7 +51,7 @@ export function MobileNav() {
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger
-        className="inline-flex size-11 items-center justify-center rounded-full text-ink hover:bg-muted md:hidden"
+        className="inline-flex size-10 items-center justify-center rounded-md text-ink hover:bg-muted md:hidden"
         aria-label="Open menu"
       >
         <Menu className="size-5" aria-hidden />
@@ -60,19 +64,19 @@ export function MobileNav() {
           <Link
             href="/opportunities#search"
             onClick={() => setOpen(false)}
-            className="mb-2 flex h-12 items-center gap-3 rounded-xl bg-primary px-4 text-base font-semibold text-primary-foreground"
+            className="mb-2 flex h-11 items-center gap-3 rounded-md bg-primary px-4 text-base font-semibold text-primary-foreground"
           >
             <Search className="size-4" aria-hidden />
             Search opportunities
           </Link>
-          {[{ href: "/", label: "Home" }, ...LINKS].map((link) => (
+          {LINKS.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               onClick={() => setOpen(false)}
               aria-current={isActive(pathname, link.href) && (link.href !== "/" || pathname === "/") ? "page" : undefined}
               className={cn(
-                "flex h-12 items-center rounded-xl px-4 text-base font-medium text-ink hover:bg-muted",
+                "flex h-11 items-center rounded-md px-4 text-base font-medium text-ink hover:bg-muted",
                 (link.href === "/" ? pathname === "/" : isActive(pathname, link.href)) && "bg-muted",
               )}
             >

@@ -20,6 +20,9 @@ const entityCode = z
   .nullish()
   .refine((code) => !code || code.toUpperCase() in IGT_ENTITIES, { message: "Unknown entity code; use one of the 7 iGT entities" });
 
+/** Each entity's contact on the site: the LCVP iGT for Marketing & International Relations. */
+const LCVP_ROLE = "LCVP iGT M&IR";
+
 const testimonialSchema = z.object({
   name: z.string().trim().min(1),
   country: value,
@@ -30,7 +33,15 @@ const testimonialSchema = z.object({
 
 export const peopleSchema = z.object({
   mcvp: z.object({ role: z.string().default("MCVP iGT"), name: value, email: value, whatsapp: value, telegram: value }),
-  lcvps: z.array(z.object({ entity: z.string().refine((c) => c.toUpperCase() in IGT_ENTITIES, "Unknown entity code"), name: value, email: value, whatsapp: value })),
+  lcvps: z.array(
+    z.object({
+      entity: z.string().refine((c) => c.toUpperCase() in IGT_ENTITIES, "Unknown entity code"),
+      role: z.string().default(LCVP_ROLE),
+      name: value,
+      email: value,
+      whatsapp: value,
+    }),
+  ),
   testimonials: z.array(testimonialSchema).default([]),
 });
 
@@ -60,12 +71,12 @@ const samples = z.array(testimonialSchema).parse(sampleTestimonials.testimonials
 
 export const MCVP: Person = parsed.mcvp;
 
-/** One LCVP iGT per entity, in the entity list's order; entities missing from the file get an empty entry. */
+/** One LCVP iGT M&IR per entity, by entity name; entities missing from the file get an empty entry. */
 export const ENTITY_CONTACTS: EntityContact[] = Object.keys(IGT_ENTITIES)
   .map((key) => {
     const entity = entityFromInfo(key);
     const row = parsed.lcvps.find((r) => r.entity.toUpperCase() === key);
-    return { entity, lcvp: { role: "LCVP iGT", name: row?.name ?? null, email: row?.email ?? null, whatsapp: row?.whatsapp ?? null } };
+    return { entity, lcvp: { role: row?.role ?? LCVP_ROLE, name: row?.name ?? null, email: row?.email ?? null, whatsapp: row?.whatsapp ?? null } };
   })
   .sort((a, b) => a.entity.name.localeCompare(b.entity.name));
 
@@ -80,7 +91,7 @@ const toTestimonial = (t: z.output<typeof testimonialSchema>): Testimonial => ({
   entity: t.entity ? entityFromInfo(t.entity.toUpperCase()) : null,
 });
 
-/** Real testimonials; the sample ones are added only while the site shows sample internships. */
+/** Real testimonials; the sample ones are added only while the site shows sample opportunities. */
 export function testimonials(includeSamples: boolean): Testimonial[] {
   return [...parsed.testimonials, ...(includeSamples ? samples : [])].map(toTestimonial);
 }

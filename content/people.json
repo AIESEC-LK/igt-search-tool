@@ -1,20 +1,62 @@
 {
-  "_help": "Contacts and testimonials shown on the site. Edit this file to change them; no code changes are needed. Leave a value as null when it isn't known yet (the site shows 'Not added yet' or hides it). Entity codes: CC, CN, CS, Kandy, Ruhuna, SLIIT, USJ. Phone numbers with country code, e.g. +94 77 123 4567. Telegram as a username, e.g. @name.",
+  "_help": "Contacts and testimonials shown on the site. Edit this file to change them; no code changes are needed. Source: the iGT Limitless Commission 26.27 contact sheet; only the MCVP iGT and each entity's LCVP iGT M&IR are listed. Leave a value as null when it isn't known yet (the site hides it). Entity codes: CC, CN, CS, Kandy, Ruhuna, SLIIT, USJ. Phone numbers with country code, e.g. +94 77 123 4567 (also used for the WhatsApp link). Telegram as a username, e.g. @name.",
   "mcvp": {
     "role": "MCVP iGT",
-    "name": null,
-    "email": null,
-    "whatsapp": null,
+    "name": "Sandaru Gangul",
+    "email": "sandaru.gangul@aiesec.net",
+    "whatsapp": "+94 77 508 3602",
     "telegram": null
   },
   "lcvps": [
-    { "entity": "CC", "name": null, "email": null, "whatsapp": null },
-    { "entity": "CN", "name": null, "email": null, "whatsapp": null },
-    { "entity": "CS", "name": null, "email": null, "whatsapp": null },
-    { "entity": "Kandy", "name": null, "email": null, "whatsapp": null },
-    { "entity": "Ruhuna", "name": null, "email": null, "whatsapp": null },
-    { "entity": "SLIIT", "name": null, "email": null, "whatsapp": null },
-    { "entity": "USJ", "name": null, "email": null, "whatsapp": null }
+    {
+      "entity": "CC",
+      "role": "LCVP iGT M&IR",
+      "name": "Jude Hewagamage",
+      "email": "judehewagamage@aiesec.net",
+      "whatsapp": "+94 70 351 9023"
+    },
+    {
+      "entity": "CN",
+      "role": "LCVP iGT M&IR",
+      "name": "Sathini Weerasinghe",
+      "email": "sathini.weerasinghe@aiesec.net",
+      "whatsapp": "+94 76 890 7855"
+    },
+    {
+      "entity": "CS",
+      "role": "LCVP iGT M&IR",
+      "name": "Poojanee Weerasena",
+      "email": "poojanee.weerasena@aiesec.net",
+      "whatsapp": "+94 70 602 2582"
+    },
+    {
+      "entity": "Kandy",
+      "role": "LCVP iGT M&IR",
+      "name": "Binni Medonsa",
+      "email": "binnimedonsa@aiesec.net",
+      "whatsapp": "+94 76 809 1121"
+    },
+    {
+      "entity": "Ruhuna",
+      "role": "LCVP iGT M&IR",
+      "name": "Thidas Dharmakeerthi",
+      "email": "thidasdharmakeerthi@aiesec.net",
+      "whatsapp": "+94 71 278 0166"
+    },
+    {
+      "entity": "SLIIT",
+      "role": "LCVP iGT M&IR",
+      "name": "Dahamya Ranasinghe",
+      "email": "dahamyavinradi@aiesec.net",
+      "whatsapp": "+94 70 381 0059"
+    },
+    {
+      "entity": "USJ",
+      "role": "LCVP iGT M&IR",
+      "name": "Tharuka Gunarathne",
+      "email": "tharukagunarathne@aiesec.net",
+      "whatsapp": "+94 76 757 5568"
+    }
   ],
   "testimonials": []
 }
