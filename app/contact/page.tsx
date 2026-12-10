@@ -6,7 +6,7 @@ import { ENTITY_CONTACTS, MCVP } from "@/lib/people";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Reach the national iGT team or the iGT Marketing & International Relations contact of each AIESEC entity in Sri Lanka.",
+  description: "Reach the national iGT team or the iGT International Relations contact of each AIESEC entity in Sri Lanka.",
 };
 
 export default function ContactPage() {
@@ -18,12 +18,22 @@ export default function ContactPage() {
         Questions about a Global Talent or Global Teacher opportunity? Contact the entity that hosts it, or the national iGT team.
       </p>
 
-      <section aria-labelledby="entities-heading" className="mt-10">
+      <section aria-labelledby="national-heading" className="mt-10">
+        <h2 id="national-heading" className="text-xl font-semibold text-ink">
+          National team
+        </h2>
+        <p className="mt-1 max-w-2xl text-sm text-muted-foreground">The Member Committee Vice President for incoming Global Talent (MCVP iGT), AIESEC in Sri Lanka.</p>
+        <div className="surface mt-5 max-w-md rounded-lg p-5">
+          <PersonDetails person={MCVP} showTelegram />
+        </div>
+      </section>
+
+      <section aria-labelledby="entities-heading" className="mt-12">
         <h2 id="entities-heading" className="text-xl font-semibold text-ink">
           Entities
         </h2>
         <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
-          Each entity&rsquo;s Local Committee Vice President for incoming Global Talent, Marketing &amp; International Relations (LCVP iGT M&amp;IR).
+          Each entity&rsquo;s Local Committee Vice President for incoming Global Talent, International Relations.
         </p>
         <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {ENTITY_CONTACTS.map(({ entity, lcvp }) => (
@@ -36,16 +46,6 @@ export default function ContactPage() {
             </li>
           ))}
         </ul>
-      </section>
-
-      <section aria-labelledby="national-heading" className="mt-12">
-        <h2 id="national-heading" className="text-xl font-semibold text-ink">
-          National team
-        </h2>
-        <p className="mt-1 max-w-2xl text-sm text-muted-foreground">The Member Committee Vice President for incoming Global Talent (MCVP iGT), AIESEC in Sri Lanka.</p>
-        <div className="surface mt-5 max-w-md rounded-lg p-5">
-          <PersonDetails person={MCVP} showTelegram />
-        </div>
       </section>
     </div>
   );
