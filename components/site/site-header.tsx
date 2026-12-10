@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Search } from "lucide-react";
 import { BRAND } from "@/lib/brand";
 import { MobileNav, NavLinks } from "./nav-links";
+import { ThemeToggle } from "./theme-toggle";
 
 export function Wordmark() {
   return (
@@ -40,10 +41,14 @@ export function SiteHeader() {
             className="ml-2 inline-flex h-10 items-center gap-2 rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-strong"
           >
             <Search className="size-4" aria-hidden />
-            Search internships
+            Search opportunities
           </Link>
+          <ThemeToggle className="ml-1" />
         </nav>
-        <MobileNav />
+        <div className="flex items-center gap-1 md:hidden">
+          <ThemeToggle />
+          <MobileNav />
+        </div>
       </div>
     </header>
   );

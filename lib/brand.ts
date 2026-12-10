@@ -2,5 +2,5 @@
 export const BRAND = {
   name: "AIESEC iGT Search Tool",
   shortName: "iGT Search Tool",
-  tagline: "Paid professional internships in Sri Lanka with AIESEC Global Talent.",
+  tagline: "Paid internships and teaching roles in Sri Lanka with AIESEC Global Talent and Global Teacher.",
 };

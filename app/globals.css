@@ -81,6 +81,42 @@
   --unknown-soft: #f1f3f6;
 }
 
+/* Dark mode: set by the theme switch in the header (class "dark" on <html>). */
+.dark {
+  color-scheme: dark;
+  --brand: #22c5cc;
+  --paper: #0e1626;
+  --background: #0b1220;
+  --foreground: #e6edf5;
+  --ink: #e6edf5;
+  --card: #121b2c;
+  --card-foreground: #e6edf5;
+  --popover: #121b2c;
+  --popover-foreground: #e6edf5;
+  /* Lighter teal so text and links stay readable on the dark background; buttons use dark text on it. */
+  --primary: #2cc7ce;
+  --primary-strong: #63dbe1;
+  --primary-foreground: #04262a;
+  --secondary: #1a2436;
+  --secondary-foreground: #e6edf5;
+  --muted: #1a2436;
+  --muted-foreground: #9aa6b6;
+  --subtle: #6f7b8c;
+  --accent: #0f3237;
+  --accent-foreground: #7fe3e8;
+  --destructive: #f2836f;
+  --border: #243044;
+  --input: #2e3a50;
+  --ring: #2cc7ce;
+
+  --included: #5cd08d;
+  --included-soft: #11301f;
+  --excluded: #f2836f;
+  --excluded-soft: #3a1714;
+  --unknown: #9aa6b6;
+  --unknown-soft: #1a2436;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -108,6 +144,9 @@
   }
   ::selection {
     background: #c4eff1;
+  }
+  .dark ::selection {
+    background: #0f4c52;
   }
 }
 
@@ -154,6 +193,37 @@
     transform: translateY(-3px);
     border-color: rgba(12, 185, 193, 0.5);
     box-shadow: 0 20px 40px -15px rgba(6, 122, 128, 0.18);
+  }
+
+  .dark .glass-nav {
+    background: #121b2c;
+    border-color: rgba(51, 65, 85, 0.8);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  }
+  .dark .glass-panel {
+    background: rgba(18, 27, 44, 0.8);
+    border-color: rgba(51, 65, 85, 0.7);
+    box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.5);
+  }
+  .dark .glass-card {
+    background: rgba(18, 27, 44, 0.82);
+    border-color: rgba(51, 65, 85, 0.6);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+  }
+  .dark .glass-card:hover {
+    border-color: rgba(44, 199, 206, 0.5);
+    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.55);
+  }
+
+  /* The soft colour glow behind every page, dimmed in dark mode. */
+  .site-glow {
+    background-image:
+      radial-gradient(at 20% 15%, rgba(103, 232, 249, 0.28) 0px, transparent 50%),
+      radial-gradient(at 85% 25%, rgba(45, 212, 191, 0.25) 0px, transparent 50%),
+      radial-gradient(at 50% 85%, rgba(186, 230, 253, 0.35) 0px, transparent 55%);
+  }
+  .dark .site-glow {
+    opacity: 0.22;
   }
 
   @keyframes fade-up {

@@ -5,7 +5,7 @@ import { SOCIAL_LINKS } from "./social-links";
 
 const QUICK_LINKS = [
   { href: "/", label: "Home" },
-  { href: "/opportunities", label: "Search internships" },
+  { href: "/opportunities", label: "Search opportunities" },
   { href: "/contact", label: "Contact" },
   { href: "https://www.aiesec.lk/", label: "AIESEC in Sri Lanka" },
   { href: "https://www.aiesec.lk/privacy-and-cookie-policy", label: "Privacy and Cookie Policy" },
@@ -14,11 +14,11 @@ const QUICK_LINKS = [
 /** Mirrors the aiesec.lk footer: about text, quick links, contact details and socials. */
 export function SiteFooter() {
   return (
-    <footer className="mt-20 border-t border-border bg-gradient-to-br from-paper via-white to-paper">
+    <footer className="mt-20 border-t border-border bg-gradient-to-br from-paper via-card to-paper">
       <div className="container-page py-14">
         <div className="flex flex-col justify-between gap-12 lg:flex-row">
           <div className="max-w-md space-y-4">
-            <Image src="/brand/aiesec-logo-black.avif" alt="AIESEC" width={1265} height={259} className="mb-[5mm] h-10 w-auto" />
+            <Image src="/brand/aiesec-logo-black.avif" alt="AIESEC" width={1265} height={259} className="mb-[5mm] h-10 w-auto dark:invert" />
             <p className="text-sm leading-relaxed text-muted-foreground">
               AIESEC is a global platform for young people to develop their leadership potential through international
               internships and volunteer opportunities. Founded in 1948 and currently present in 110+ countries and

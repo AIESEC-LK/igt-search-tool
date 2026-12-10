@@ -12,9 +12,9 @@ export function SourceUnavailable() {
     <div className="container-page py-16">
       <div role="alert" className="mx-auto max-w-xl rounded-3xl border border-border bg-card p-8 text-center">
         <CloudOff className="mx-auto size-9 text-muted-foreground" aria-hidden />
-        <h1 className="mt-4 text-2xl font-semibold text-ink">The internship list is temporarily unavailable</h1>
+        <h1 className="mt-4 text-2xl font-semibold text-ink">The opportunity list is temporarily unavailable</h1>
         <p className="mt-3 text-muted-foreground">
-          We couldn&rsquo;t load the latest internships from AIESEC in Sri Lanka. Please try again in a moment.
+          We couldn&rsquo;t load the latest opportunities from AIESEC in Sri Lanka. Please try again in a moment.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <button

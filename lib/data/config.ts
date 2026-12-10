@@ -1,6 +1,6 @@
-import type { DurationBand, PayFrequency } from "@/types/domain";
+import type { DurationBand, PayFrequency, Programme } from "@/types/domain";
 
-/** Every iGT internship is hosted by AIESEC in Sri Lanka. */
+/** Every iGT opportunity is hosted by AIESEC in Sri Lanka. */
 export const SOURCE_COUNTRY = "Sri Lanka";
 
 export interface EntityInfo {
@@ -25,7 +25,7 @@ export const IGT_ENTITIES: Record<string, EntityInfo> = {
   CN: { code: "CN", name: "AIESEC in Colombo North", expaId: "872", logo: "/entities/aiesec-cn.png" },
   CS: { code: "CS", name: "AIESEC in Colombo South", expaId: "1340", logo: "/entities/aiesec-cs.jpg" },
   KANDY: { code: "Kandy", name: "AIESEC in Kandy", expaId: "2204", logo: "/entities/aiesec-kandy.png" },
-  NSBM: { code: "NSBM", name: "AIESEC in NSBM", expaId: "2186", logo: "/entities/aiesec-nsbm.png" },
+  RUHUNA: { code: "Ruhuna", name: "AIESEC in Ruhuna", expaId: "2175", logo: "/entities/aiesec-ruhuna.png" },
   SLIIT: { code: "SLIIT", name: "AIESEC in SLIIT", expaId: "2188", logo: "/entities/aiesec-sliit-default.png" },
   USJ: { code: "USJ", name: "AIESEC in USJ", expaId: "221", logo: "/entities/aiesec-usj.png", logoOnDark: true },
 };
@@ -35,11 +35,11 @@ export interface DurationBandInfo {
   label: string;
   /** Plain-language length shown next to the label. */
   range: string;
-  /** Longest internship in this group, in weeks (inclusive). */
+  /** Longest opportunity in this group, in weeks (inclusive). */
   maxWeeks: number;
 }
 
-/** Short / Mid / Long, by internship length in weeks. */
+/** Short / Mid / Long, by length in weeks. */
 export const DURATION_BANDS: DurationBandInfo[] = [
   { key: "short", label: "Short", range: "up to 12 weeks", maxWeeks: 12 },
   { key: "mid", label: "Mid", range: "13 to 26 weeks", maxWeeks: 26 },
@@ -63,5 +63,56 @@ export const PAY_FREQUENCY_LABEL: Record<PayFrequency, { per: string; label: str
   once: { per: "one payment", label: "One payment" },
 };
 
+export interface ProgrammeInfo {
+  key: Programme;
+  /** EXPA programme id. */
+  expaId: number;
+  /** "Global Talent", "Global Teacher". */
+  name: string;
+  /** Label on the Talent / Teacher switch. */
+  short: string;
+  /** What one opportunity is called in running text. */
+  noun: string;
+  /** Path segment of the opportunity's page on aiesec.org. */
+  aiesecPath: string;
+  /** Work field used when EXPA gives none (Global Teacher positions never have one). */
+  defaultField: string;
+}
+
+/** iGT is split into Global Talent (iGTa) and Global Teacher (iGTe). Talent comes first and is the default. */
+export const PROGRAMMES: Record<Programme, ProgrammeInfo> = {
+  talent: {
+    key: "talent",
+    expaId: 8,
+    name: "Global Talent",
+    short: "Talent",
+    noun: "internship",
+    aiesecPath: "global-talent",
+    defaultField: "Other",
+  },
+  teacher: {
+    key: "teacher",
+    expaId: 9,
+    name: "Global Teacher",
+    short: "Teacher",
+    noun: "teaching role",
+    aiesecPath: "global-teacher",
+    defaultField: "Teaching",
+  },
+};
+
+export const PROGRAMME_KEYS = Object.keys(PROGRAMMES) as Programme[];
+export const DEFAULT_PROGRAMME: Programme = "talent";
+
+export const isProgramme = (value: unknown): value is Programme => typeof value === "string" && value in PROGRAMMES;
+
+/** The programme for an EXPA programme id or short name (8 / "GTa", 9 / "GTe"). Talent when unknown. */
+export function programmeFromExpa(id: unknown, shortName?: unknown): Programme {
+  const byId = PROGRAMME_KEYS.find((k) => String(PROGRAMMES[k].expaId) === String(id ?? "").trim());
+  if (byId) return byId;
+  return /^gte$/i.test(String(shortName ?? "").trim()) ? "teacher" : DEFAULT_PROGRAMME;
+}
+
 /** aiesec.org page for a live opportunity. */
-export const applicationUrlFor = (expaId: string) => `https://aiesec.org/opportunity/global-talent/${expaId}`;
+export const applicationUrlFor = (expaId: string, programme: Programme = DEFAULT_PROGRAMME) =>
+  `https://aiesec.org/opportunity/${PROGRAMMES[programme].aiesecPath}/${expaId}`;

@@ -9,7 +9,7 @@ describe("content/people.json", () => {
   });
 
   it("rejects unknown entity codes", () => {
-    const bad = { ...people, lcvps: [{ entity: "Ruhuna", name: "X" }] };
+    const bad = { ...people, lcvps: [{ entity: "NSBM", name: "X" }] };
     expect(peopleSchema.safeParse(bad).success).toBe(false);
   });
 

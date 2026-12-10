@@ -57,6 +57,8 @@ export const rawLogisticsSchema = z
 export const rawOpportunitySchema = z.object({
   id: z.union([z.string(), z.number()]).transform(String),
   title: z.string().min(1),
+  /** EXPA programme: id 8 / "GTa" is Global Talent, 9 / "GTe" is Global Teacher. Missing means Global Talent. */
+  programme: z.object({ id: z.union([z.string(), z.number()]).nullish(), short_name_display: text }).partial().nullish(),
   description: text,
   /** Work field / category, e.g. "Marketing". */
   sub_product: named.nullish(),

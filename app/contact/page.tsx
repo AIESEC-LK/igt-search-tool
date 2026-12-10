@@ -15,7 +15,7 @@ export default function ContactPage() {
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Contact" }]} />
       <h1 className="mt-6 text-4xl font-semibold text-ink">Contact</h1>
       <p className="mt-3 max-w-2xl text-lg text-muted-foreground">
-        Questions about an internship? Ask the national Global Talent team, or go straight to the entity that hosts it.
+        Questions about an opportunity? Ask the national iGT team, or go straight to the entity that hosts it.
       </p>
 
       <section aria-labelledby="mcvp-heading" className="mt-10">
@@ -24,7 +24,7 @@ export default function ContactPage() {
         </h2>
         <p className="mt-2 max-w-2xl text-muted-foreground">The Member Committee Vice President for incoming Global Talent.</p>
         <div className="glass-card mt-4 rounded-3xl p-7">
-          <span className="mb-3 inline-block rounded-full bg-cyan-50 px-3 py-1 text-xs font-semibold text-[#067a80]">National</span>
+          <span className="mb-3 inline-block rounded-full bg-accent px-3 py-1 text-xs font-semibold text-primary">National</span>
           <PersonDetails person={MCVP} showTelegram />
         </div>
       </section>

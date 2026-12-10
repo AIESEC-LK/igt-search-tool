@@ -15,6 +15,7 @@ const slot = (start: string, band: Slot["band"], applyBefore: string | null = nu
 
 const opp = (id: string, field: string, entity: string, slots: Slot[], extra: Partial<OpportunitySummary> = {}): OpportunitySummary => ({
   id,
+  programme: "talent",
   title: id,
   workField: { slug: field, name: field },
   companyName: `${id} company`,
@@ -39,10 +40,12 @@ const ids = (filters: Filters) => applyFilters(list, filters).map((o) => o.id);
 
 describe("URL parameters", () => {
   it("round-trips and drops unknown values", () => {
-    const parsed = parseFilters(new URLSearchParams("q=web&month=2027-03,2027-01,2027-13&field=Marketing&duration=short,huge&entity=cc&sort=closing"));
-    expect(parsed).toEqual({ q: "web", months: ["2027-01", "2027-03"], fields: ["marketing"], durations: ["short"], entities: ["cc"], sort: "closing" });
-    expect(toSearchParams(parsed).toString()).toBe("q=web&month=2027-01%2C2027-03&field=marketing&duration=short&entity=cc&sort=closing");
+    const parsed = parseFilters(new URLSearchParams("programme=Teacher&q=web&month=2027-03,2027-01,2027-13&field=Marketing&duration=short,huge&entity=cc&sort=closing"));
+    expect(parsed).toEqual({ programme: "teacher", q: "web", months: ["2027-01", "2027-03"], fields: ["marketing"], durations: ["short"], entities: ["cc"], sort: "closing" });
+    expect(toSearchParams(parsed).toString()).toBe("programme=teacher&q=web&month=2027-01%2C2027-03&field=marketing&duration=short&entity=cc&sort=closing");
     expect(parseFilters({})).toEqual(DEFAULT_FILTERS);
+    expect(parseFilters({ programme: "volunteer" }).programme).toBe("talent");
+    expect(toSearchParams(DEFAULT_FILTERS).toString()).toBe("");
   });
 });
 
@@ -68,6 +71,15 @@ describe("applyFilters", () => {
     expect(ids(f({ months: ["2027-03"] }))).toEqual(["a", "c"]);
     expect(ids(f({ sort: "closing" }))).toEqual(["b", "c", "a"]);
     expect(ids(f({ sort: "title" }))).toEqual(["a", "b", "c"]);
+  });
+});
+
+describe("programme", () => {
+  it("lists one programme at a time", () => {
+    const list = [opp("a", "marketing", "cc", []), opp("b", "teaching", "cc", [], { programme: "teacher" })];
+    expect(applyFilters(list, DEFAULT_FILTERS).map((o) => o.id)).toEqual(["a"]);
+    expect(applyFilters(list, { ...DEFAULT_FILTERS, programme: "teacher" }).map((o) => o.id)).toEqual(["b"]);
+    expect(facetCounts(list, { ...DEFAULT_FILTERS, programme: "teacher" }).fields.get("marketing")).toBeUndefined();
   });
 });
 

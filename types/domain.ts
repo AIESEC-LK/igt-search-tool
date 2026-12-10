@@ -4,7 +4,10 @@ export type ISODate = string;
 /** A calendar month, formatted YYYY-MM. */
 export type MonthKey = string;
 
-/** Internship length group. The week limits live in lib/data/config.ts. */
+/** iGT's two programmes: Global Talent (iGTa) and Global Teacher (iGTe). */
+export type Programme = "talent" | "teacher";
+
+/** Opportunity length group. The week limits live in lib/data/config.ts. */
 export type DurationBand = "short" | "mid" | "long";
 
 export interface Entity {
@@ -99,6 +102,7 @@ export interface Company {
 export interface Opportunity {
   /** URL-safe id; the EXPA opportunity number once live data is connected. */
   id: string;
+  programme: Programme;
   title: string;
   workField: WorkField;
   company: Company;

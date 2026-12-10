@@ -6,7 +6,7 @@ import { ArrowRight, ChevronDown, Search } from "lucide-react";
 import { DURATION_BANDS } from "@/lib/data/config";
 import { searchHref } from "@/lib/filters";
 import { formatMonth } from "@/lib/format";
-import type { DurationBand } from "@/types/domain";
+import type { DurationBand, Programme } from "@/types/domain";
 import type { FilterOptions } from "@/lib/views";
 
 interface SelectOption {
@@ -41,16 +41,16 @@ function FilterSelect({
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className="flex h-11 w-full items-center justify-between gap-2 rounded-2xl border border-slate-200/80 bg-white/90 px-4 text-sm text-slate-700 transition hover:border-[#0cb9c1] focus-visible:border-primary"
+        className="flex h-11 w-full items-center justify-between gap-2 rounded-2xl border border-border bg-card/90 px-4 text-sm text-ink transition hover:border-brand focus-visible:border-primary"
       >
         <span className="truncate">{selected}</span>
-        <ChevronDown className={`size-4 shrink-0 text-slate-400 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden />
+        <ChevronDown className={`size-4 shrink-0 text-subtle transition-transform ${open ? "rotate-180" : ""}`} aria-hidden />
       </button>
       {open && (
         <ul
           role="listbox"
           aria-labelledby={id}
-          className="absolute left-0 z-30 mt-2 max-h-60 w-full min-w-[12rem] overflow-y-auto rounded-2xl border border-slate-200/80 bg-white p-1.5 shadow-xl"
+          className="absolute left-0 z-30 mt-2 max-h-60 w-full min-w-[12rem] overflow-y-auto rounded-2xl border border-border bg-card p-1.5 shadow-xl"
         >
           {[{ value: "", label: placeholder }, ...options].map((opt) => {
             const active = value === opt.value;
@@ -63,7 +63,7 @@ function FilterSelect({
                     setOpen(false);
                   }}
                   className={`flex w-full items-center rounded-xl px-3 py-2 text-left text-sm font-medium transition ${
-                    active ? "bg-cyan-50 text-[#067a80]" : "text-slate-700 hover:bg-slate-50"
+                    active ? "bg-accent text-primary" : "text-ink hover:bg-muted"
                   }`}
                 >
                   {opt.label}
@@ -77,7 +77,7 @@ function FilterSelect({
   );
 }
 
-export function HeroSearch({ options }: { options: FilterOptions }) {
+export function HeroSearch({ options, programme }: { options: FilterOptions; programme: Programme }) {
   const router = useRouter();
   const [q, setQ] = useState("");
   const [month, setMonth] = useState("");
@@ -89,6 +89,7 @@ export function HeroSearch({ options }: { options: FilterOptions }) {
     e.preventDefault();
     router.push(
       searchHref({
+        programme,
         q,
         months: month ? [month] : [],
         fields: field ? [field] : [],
@@ -99,20 +100,20 @@ export function HeroSearch({ options }: { options: FilterOptions }) {
   }
 
   return (
-    <form role="search" aria-label="Find internships" onSubmit={submit} className="glass-panel rounded-3xl p-3 sm:p-4">
+    <form role="search" aria-label="Find opportunities" onSubmit={submit} className="glass-panel rounded-3xl p-3 sm:p-4">
       <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
         <div className="relative lg:col-span-2">
           <label htmlFor="hero-q" className="sr-only">
-            Search internships
+            Search opportunities
           </label>
-          <Search className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-slate-400" aria-hidden />
+          <Search className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-subtle" aria-hidden />
           <input
             id="hero-q"
             type="search"
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Role, skill, or company…"
-            className="h-11 w-full rounded-2xl border border-slate-200/80 bg-white/90 pr-3 pl-10 text-sm text-slate-800 placeholder:text-slate-400 focus-visible:border-primary"
+            className="h-11 w-full rounded-2xl border border-border bg-card/90 pr-3 pl-10 text-sm text-ink placeholder:text-subtle focus-visible:border-primary"
           />
         </div>
         <FilterSelect
@@ -125,8 +126,8 @@ export function HeroSearch({ options }: { options: FilterOptions }) {
         />
         <FilterSelect
           id="hero-field"
-          label="Category"
-          placeholder="Any Category"
+          label="Work field"
+          placeholder="Any Work Field"
           value={field}
           onChange={setField}
           options={options.fields.map((f) => ({ value: f.slug, label: f.name }))}
@@ -143,7 +144,7 @@ export function HeroSearch({ options }: { options: FilterOptions }) {
 
       <div className="mt-3 flex flex-wrap items-center justify-between gap-3 px-1">
         <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by entity">
-          <span className="text-xs font-medium text-slate-500">Entities:</span>
+          <span className="text-xs font-medium text-muted-foreground">Entities:</span>
           {options.entities.map((e) => {
             const active = entity === e.slug;
             return (
@@ -154,8 +155,8 @@ export function HeroSearch({ options }: { options: FilterOptions }) {
                 aria-pressed={active}
                 className={`rounded-full border px-3 py-1 text-xs font-semibold transition ${
                   active
-                    ? "border-[#067a80] bg-[#067a80] text-white"
-                    : "border-slate-200/80 bg-white/80 text-slate-700 hover:border-[#0cb9c1] hover:text-[#067a80]"
+                    ? "border-primary bg-primary text-white"
+                    : "border-border bg-card/80 text-ink hover:border-brand hover:text-primary"
                 }`}
               >
                 {e.code}

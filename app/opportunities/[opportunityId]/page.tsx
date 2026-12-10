@@ -12,9 +12,9 @@ import { SlotsTable } from "@/components/opportunity/slots-table";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { SampleNotice } from "@/components/states/sample-notice";
 import { SourceUnavailable } from "@/components/states/source-unavailable";
-import { bandInfo, PAY_FREQUENCY_LABEL } from "@/lib/data/config";
+import { bandInfo, PAY_FREQUENCY_LABEL, PROGRAMMES } from "@/lib/data/config";
 import { loadDataset } from "@/lib/data/load";
-import { parseFilters, toSearchParams } from "@/lib/filters";
+import { parseFilters, searchHref, toSearchParams } from "@/lib/filters";
 import { formatDate, formatMoney, plural, weeksLabel } from "@/lib/format";
 import { contactForEntity, hasDetails } from "@/lib/people";
 import { findOpportunity } from "@/lib/views";
@@ -23,7 +23,9 @@ import type { Opportunity, Requirement } from "@/types/domain";
 export async function generateMetadata({ params }: PageProps<"/opportunities/[opportunityId]">): Promise<Metadata> {
   const result = await loadDataset();
   const o = result.ok ? findOpportunity(result.dataset, (await params).opportunityId) : undefined;
-  return o ? { title: o.title, description: `${o.workField.name} internship at ${o.company.name}, ${o.location}` } : { title: "Internship not found" };
+  return o
+    ? { title: o.title, description: `${PROGRAMMES[o.programme].name}: ${o.title} at ${o.company.name}, ${o.location}` }
+    : { title: "Opportunity not found" };
 }
 
 function ApplyButton({ opportunity, isSample, className }: { opportunity: Opportunity; isSample: boolean; className?: string }) {
@@ -97,7 +99,8 @@ export default async function OpportunityPage({ params, searchParams }: PageProp
   if (!o) notFound();
 
   const back = typeof query.back === "string" ? toSearchParams(parseFilters(new URLSearchParams(query.back))).toString() : null;
-  const resultsHref = `/opportunities${back ? `?${back}` : ""}`;
+  // Back to the visitor's own search, or to this opportunity's programme when they came from elsewhere.
+  const resultsHref = back !== null ? `/opportunities${back ? `?${back}` : ""}` : searchHref({ programme: o.programme });
   const contact = contactForEntity(o.entity?.slug);
   const openings = o.slots.reduce((sum, s) => sum + s.openings, 0);
   const weeks = o.slots.map((s) => s.weeks);
@@ -122,7 +125,7 @@ export default async function OpportunityPage({ params, searchParams }: PageProp
       <div className="border-b border-border bg-gradient-to-b from-accent/60 to-paper">
         <div className="container-page py-6 sm:py-10">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Internships", href: resultsHref }, { label: o.title }]} />
+            <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Opportunities", href: resultsHref }, { label: o.title }]} />
             {back !== null && (
               <Link href={resultsHref} className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline">
                 <ArrowLeft className="size-4" aria-hidden />
@@ -130,7 +133,8 @@ export default async function OpportunityPage({ params, searchParams }: PageProp
               </Link>
             )}
           </div>
-          <ul className="mt-6 flex flex-wrap gap-1.5 text-xs" aria-label="Category and length">
+          <ul className="mt-6 flex flex-wrap gap-1.5 text-xs" aria-label="Programme, work field and length">
+            <li className="rounded-md bg-primary px-2 py-1 font-semibold text-primary-foreground">{PROGRAMMES[o.programme].name}</li>
             <li className="rounded-md bg-card px-2 py-1 font-semibold text-accent-foreground ring-1 ring-brand/30">{o.workField.name}</li>
             {bands.map((b) => (
               <li key={b} className="rounded-md bg-card px-2 py-1 font-medium text-ink ring-1 ring-border">
@@ -160,7 +164,7 @@ export default async function OpportunityPage({ params, searchParams }: PageProp
         </div>
       </div>
 
-      <nav aria-label="On this page" className="sticky top-[5.25rem] z-30 border-b border-border/80 bg-white/90 backdrop-blur-xl">
+      <nav aria-label="On this page" className="sticky top-[5.25rem] z-30 border-b border-border/80 bg-card/90 backdrop-blur-xl">
         <ul className="container-page flex gap-1 overflow-x-auto py-2 text-sm font-medium">
           {nav.map((n) => (
             <li key={n.id}>
@@ -257,7 +261,7 @@ export default async function OpportunityPage({ params, searchParams }: PageProp
               <p className="rounded-2xl border border-dashed border-input bg-card p-5 text-sm text-muted-foreground">No upcoming slots are listed. Contact the entity for dates.</p>
             )}
             {o.applicationsClose && (
-              <p className="mt-3 text-sm text-muted-foreground">Applications for this internship close on {formatDate(o.applicationsClose)}.</p>
+              <p className="mt-3 text-sm text-muted-foreground">Applications for this opportunity close on {formatDate(o.applicationsClose)}.</p>
             )}
           </Section>
 

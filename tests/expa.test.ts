@@ -1,11 +1,19 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { SourceUnavailableError } from "@/lib/data/source-error";
-import { fetchExpa } from "@/lib/data/sources/expa";
+import { fetchExpa, programmeIds } from "@/lib/data/sources/expa";
 
 const settings = { ttlSeconds: 600, maxStaleSeconds: 86400, timeoutMs: 5000 };
 
 afterEach(() => {
   vi.restoreAllMocks();
+});
+
+describe("programmeIds", () => {
+  it("defaults to Global Talent and Global Teacher", () => {
+    expect(programmeIds(undefined)).toEqual([8, 9]);
+    expect(programmeIds("")).toEqual([8, 9]);
+    expect(programmeIds(" 9 ,x, 9")).toEqual([9]);
+  });
 });
 
 describe("fetchExpa", () => {
@@ -15,7 +23,7 @@ describe("fetchExpa", () => {
         endpoint: "https://gis-api.aiesec.org/graphql",
         token: "",
         committee: 1623,
-        programme: 8,
+        programmes: [8, 9],
         timeoutMs: 5000,
       }),
     ).rejects.toBeInstanceOf(SourceUnavailableError);
@@ -45,7 +53,7 @@ describe("fetchExpa", () => {
       endpoint: "https://gis-api.aiesec.org/graphql",
       token: "test-token",
       committee: 1623,
-      programme: 8,
+      programmes: [8, 9],
       timeoutMs: 5000,
     });
 
@@ -64,7 +72,7 @@ describe("fetchExpa", () => {
         endpoint: "https://gis-api.aiesec.org/graphql",
         token: "bad-token",
         committee: 1623,
-        programme: 8,
+        programmes: [8, 9],
         timeoutMs: 5000,
       }),
     ).rejects.toBeInstanceOf(SourceUnavailableError);

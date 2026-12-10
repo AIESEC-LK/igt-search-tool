@@ -84,7 +84,7 @@ export function FilterPanel({ filters, options, counts, onChange }: FilterPanelP
         />
       </Section>
 
-      <Section title="Category">
+      <Section title="Work field">
         <LongList
           items={options.fields}
           render={(field) => (

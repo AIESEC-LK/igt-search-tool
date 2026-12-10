@@ -1,11 +1,13 @@
-import type { DurationBand, ISODate, MonthKey, Slot } from "@/types/domain";
-import { DURATION_BANDS } from "@/lib/data/config";
+import type { DurationBand, ISODate, MonthKey, Programme, Slot } from "@/types/domain";
+import { DEFAULT_PROGRAMME, DURATION_BANDS, isProgramme } from "@/lib/data/config";
 import { isMonthKey, monthOf } from "@/lib/format";
 import type { OpportunitySummary } from "@/lib/summary";
 
 export type SortKey = "soonest" | "closing" | "title";
 
 export interface Filters {
+  /** Global Talent or Global Teacher. Always set: the two are never listed together. */
+  programme: Programme;
   q: string;
   /** Start months, YYYY-MM. */
   months: MonthKey[];
@@ -17,7 +19,7 @@ export interface Filters {
   sort: SortKey;
 }
 
-export const DEFAULT_FILTERS: Filters = { q: "", months: [], fields: [], durations: [], entities: [], sort: "soonest" };
+export const DEFAULT_FILTERS: Filters = { programme: DEFAULT_PROGRAMME, q: "", months: [], fields: [], durations: [], entities: [], sort: "soonest" };
 
 export const SORTS: { value: SortKey; label: string }[] = [
   { value: "soonest", label: "Starts soonest" },
@@ -36,7 +38,9 @@ function values(source: ParamSource, key: string): string[] {
 
 export function parseFilters(source: ParamSource): Filters {
   const sort = values(source, "sort")[0] as SortKey;
+  const programme = values(source, "programme")[0]?.toLowerCase();
   return {
+    programme: isProgramme(programme) ? programme : DEFAULT_PROGRAMME,
     q: (values(source, "q")[0] ?? "").slice(0, 120),
     months: values(source, "month").filter(isMonthKey).sort(),
     fields: values(source, "field").map((v) => v.toLowerCase()),
@@ -48,6 +52,7 @@ export function parseFilters(source: ParamSource): Filters {
 
 export function toSearchParams(filters: Filters): URLSearchParams {
   const params = new URLSearchParams();
+  if (filters.programme !== DEFAULT_PROGRAMME) params.set("programme", filters.programme);
   if (filters.q.trim()) params.set("q", filters.q.trim());
   if (filters.months.length) params.set("month", filters.months.join(","));
   if (filters.fields.length) params.set("field", filters.fields.join(","));
@@ -62,6 +67,7 @@ export function searchHref(patch: Partial<Filters> = {}): string {
   return `/opportunities${params ? `?${params}` : ""}`;
 }
 
+/** Filters the user has chosen; the Talent / Teacher switch is not counted (it is always set). */
 export function countActiveFilters(filters: Filters): number {
   return (filters.q.trim() ? 1 : 0) + filters.months.length + filters.fields.length + filters.durations.length + filters.entities.length;
 }
@@ -97,6 +103,7 @@ export function matchesQuery(o: OpportunitySummary, q: string): boolean {
 type Facet = "months" | "fields" | "durations" | "entities";
 
 function passes(o: OpportunitySummary, f: Filters, skip?: Facet): boolean {
+  if (o.programme !== f.programme) return false;
   if (!matchesQuery(o, f.q)) return false;
   if (skip !== "fields" && f.fields.length && !f.fields.includes(o.workField.slug)) return false;
   if (skip !== "entities" && f.entities.length && !(o.entity && f.entities.includes(o.entity.slug))) return false;
@@ -122,7 +129,7 @@ export interface FacetCounts {
   entities: Map<string, number>;
 }
 
-/** How many internships each option would show, given every other active filter. */
+/** How many opportunities each option would show, given every other active filter. */
 export function facetCounts(list: OpportunitySummary[], f: Filters): FacetCounts {
   const counts: FacetCounts = { months: new Map(), fields: new Map(), durations: new Map(), entities: new Map() };
   const bump = <K>(map: Map<K, number>, key: K) => map.set(key, (map.get(key) ?? 0) + 1);

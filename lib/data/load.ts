@@ -17,6 +17,6 @@ export async function loadDataset(): Promise<LoadResult> {
   } catch (error) {
     console.error("[igt-search-tool] source unavailable:", error);
     if (error instanceof SourceUnavailableError) return { ok: false, message: error.message, detail: error.detail };
-    return { ok: false, message: "The internship list could not be loaded." };
+    return { ok: false, message: "The opportunity list could not be loaded." };
   }
 }

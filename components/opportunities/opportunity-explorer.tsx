@@ -4,22 +4,26 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { ChevronDown, Search, SearchX, SlidersHorizontal, X } from "lucide-react";
 import { FilterPanel } from "@/components/opportunities/filter-panel";
 import { OpportunityCard } from "@/components/opportunities/opportunity-card";
+import { ProgrammeSwitch } from "@/components/site/programme-switch";
 import { Sheet, SheetClose, SheetContent, SheetFooter, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { bandInfo } from "@/lib/data/config";
+import { bandInfo, PROGRAMMES } from "@/lib/data/config";
 import { applyFilters, countActiveFilters, DEFAULT_FILTERS, facetCounts, type Filters, SORTS, type SortKey, toSearchParams } from "@/lib/filters";
 import { formatMonth, plural } from "@/lib/format";
 import type { OpportunitySummary } from "@/lib/summary";
-import type { FilterOptions } from "@/lib/views";
+import { optionsFor } from "@/lib/views";
+import type { Entity, Programme } from "@/types/domain";
 
 const PAGE_SIZE = 24;
 
 interface ExplorerProps {
+  /** Every opportunity of both programmes; the Talent / Teacher switch picks which are listed. */
   opportunities: OpportunitySummary[];
-  options: FilterOptions;
+  entities: Entity[];
+  programmeCounts: Record<Programme, number>;
   initialFilters: Filters;
 }
 
-export function OpportunityExplorer({ opportunities, options, initialFilters }: ExplorerProps) {
+export function OpportunityExplorer({ opportunities, entities, programmeCounts, initialFilters }: ExplorerProps) {
   const [filters, setFilters] = useState<Filters>(initialFilters);
   const [query, setQuery] = useState(initialFilters.q);
   const [limit, setLimit] = useState(PAGE_SIZE);
@@ -41,6 +45,11 @@ export function OpportunityExplorer({ opportunities, options, initialFilters }: 
   }, [filters]);
 
   const live = useMemo(() => ({ ...filters, q: query }), [filters, query]);
+  // Months and work fields on offer in the chosen programme only.
+  const options = useMemo(
+    () => optionsFor(opportunities.filter((o) => o.programme === filters.programme), entities),
+    [opportunities, entities, filters.programme],
+  );
   const results = useMemo(() => applyFilters(opportunities, live), [opportunities, live]);
   const counts = useMemo(() => facetCounts(opportunities, live), [opportunities, live]);
   const activeCount = countActiveFilters(live);
@@ -52,9 +61,11 @@ export function OpportunityExplorer({ opportunities, options, initialFilters }: 
   };
   const clearAll = () => {
     setQuery("");
-    setFilters({ ...DEFAULT_FILTERS, sort: filters.sort });
+    setFilters({ ...DEFAULT_FILTERS, programme: filters.programme, sort: filters.sort });
     setLimit(PAGE_SIZE);
   };
+  // Work fields differ between the programmes, so a chosen field is dropped when switching.
+  const switchProgramme = (programme: Programme) => update({ programme, fields: [] });
 
   const chips: { key: string; label: string; remove: () => void }[] = [];
   if (query.trim()) chips.push({ key: "q", label: `“${query.trim()}”`, remove: () => setQuery("") });
@@ -78,6 +89,7 @@ export function OpportunityExplorer({ opportunities, options, initialFilters }: 
 
   return (
     <div>
+      <ProgrammeSwitch value={filters.programme} counts={programmeCounts} onChange={switchProgramme} className="mb-5" />
       <div id="search" className="scroll-mt-24 rounded-3xl border border-border bg-card p-4 shadow-[0_8px_30px_-20px_rgba(27,36,48,0.35)] sm:p-5">
         <form
           role="search"
@@ -102,7 +114,7 @@ export function OpportunityExplorer({ opportunities, options, initialFilters }: 
                   setQuery(e.target.value);
                   setLimit(PAGE_SIZE);
                 }}
-                placeholder="Try “marketing”, “React”, a company or a city"
+                placeholder={filters.programme === "teacher" ? "Try “English”, “science”, a school or a city" : "Try “marketing”, “React”, a company or a city"}
                 className="h-12 w-full rounded-xl border border-input bg-card pr-3 pl-10 text-[0.95rem] text-ink shadow-xs placeholder:text-subtle focus-visible:border-primary"
               />
             </div>
@@ -135,7 +147,7 @@ export function OpportunityExplorer({ opportunities, options, initialFilters }: 
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 id="results-heading" ref={resultsRef} tabIndex={-1} className="font-sans text-lg font-semibold text-ink outline-none" aria-live="polite">
-                {plural(results.length, "internship")}
+                {plural(results.length, `${PROGRAMMES[filters.programme].name} opportunity`, `${PROGRAMMES[filters.programme].name} opportunities`)}
                 {activeCount === 0 ? "" : " match"}
               </h2>
               {results.length > limit && <p className="text-sm text-muted-foreground">Showing the first {limit}</p>}
@@ -169,16 +181,16 @@ export function OpportunityExplorer({ opportunities, options, initialFilters }: 
                   aria-haspopup="listbox"
                   aria-expanded={sortOpen}
                   onClick={() => setSortOpen((v) => !v)}
-                  className="inline-flex h-11 items-center gap-2 rounded-2xl border border-slate-200/80 bg-white/90 px-4 text-sm font-medium text-ink shadow-xs transition hover:border-[#0cb9c1]"
+                  className="inline-flex h-11 items-center gap-2 rounded-2xl border border-border bg-card/90 px-4 text-sm font-medium text-ink shadow-xs transition hover:border-brand"
                 >
                   <span>Sort: {SORTS.find((s) => s.value === filters.sort)?.label}</span>
-                  <ChevronDown className={`size-4 text-slate-400 transition-transform ${sortOpen ? "rotate-180" : ""}`} aria-hidden />
+                  <ChevronDown className={`size-4 text-subtle transition-transform ${sortOpen ? "rotate-180" : ""}`} aria-hidden />
                 </button>
                 {sortOpen && (
                   <ul
                     role="listbox"
                     aria-labelledby="sort"
-                    className="absolute right-0 z-30 mt-2 w-52 overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-1.5 shadow-xl"
+                    className="absolute right-0 z-30 mt-2 w-52 overflow-hidden rounded-2xl border border-border bg-card p-1.5 shadow-xl"
                   >
                     {SORTS.map((s) => {
                       const active = filters.sort === s.value;
@@ -192,8 +204,8 @@ export function OpportunityExplorer({ opportunities, options, initialFilters }: 
                             }}
                             className={`flex w-full items-center rounded-xl px-3 py-2 text-left text-sm font-medium transition ${
                               active
-                                ? "bg-cyan-50 text-[#067a80]"
-                                : "text-slate-700 hover:bg-slate-50"
+                                ? "bg-accent text-primary"
+                                : "text-ink hover:bg-muted"
                             }`}
                           >
                             Sort: {s.label}
@@ -233,7 +245,7 @@ export function OpportunityExplorer({ opportunities, options, initialFilters }: 
           {results.length === 0 ? (
             <div className="mt-6 rounded-3xl border border-dashed border-input bg-card/60 px-6 py-14 text-center">
               <SearchX className="mx-auto size-8 text-muted-foreground" aria-hidden />
-              <p className="mt-3 font-heading text-xl font-semibold text-ink">No internships match all of that</p>
+              <p className="mt-3 font-heading text-xl font-semibold text-ink">No opportunities match all of that</p>
               <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">Try another month, fewer filters or a different word.</p>
               <button type="button" onClick={clearAll} className="mt-5 h-10 rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground">
                 Clear all filters

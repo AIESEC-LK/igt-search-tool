@@ -9,7 +9,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/co
 
 const LINKS = [
   { href: "/", label: "Home" },
-  { href: "/opportunities", label: "Internships" },
+  { href: "/opportunities", label: "Opportunities" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -21,7 +21,7 @@ function isActive(pathname: string, href: string) {
 export function NavLinks() {
   const pathname = usePathname();
   return (
-    <div className="flex items-center gap-1 rounded-xl bg-slate-100/80 p-1">
+    <div className="flex items-center gap-1 rounded-xl bg-muted p-1">
       {LINKS.map((link) => (
         <Link
           key={link.href}
@@ -30,8 +30,8 @@ export function NavLinks() {
           className={cn(
             "rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all duration-200",
             isActive(pathname, link.href)
-              ? "bg-white text-[#067a80] shadow-sm"
-              : "text-slate-600 hover:text-slate-900",
+              ? "bg-card text-primary shadow-sm"
+              : "text-muted-foreground hover:text-ink",
           )}
         >
           {link.label}
@@ -52,7 +52,7 @@ export function MobileNav() {
       >
         <Menu className="size-5" aria-hidden />
       </SheetTrigger>
-      <SheetContent side="right" className="w-[85vw] max-w-sm bg-white">
+      <SheetContent side="right" className="w-[85vw] max-w-sm bg-card">
         <SheetHeader className="border-b border-border">
           <SheetTitle className="font-heading text-lg">Menu</SheetTitle>
         </SheetHeader>
@@ -63,7 +63,7 @@ export function MobileNav() {
             className="mb-2 flex h-12 items-center gap-3 rounded-xl bg-primary px-4 text-base font-semibold text-primary-foreground"
           >
             <Search className="size-4" aria-hidden />
-            Search internships
+            Search opportunities
           </Link>
           {[{ href: "/", label: "Home" }, ...LINKS].map((link) => (
             <Link

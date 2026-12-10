@@ -6,11 +6,11 @@ import { SourceUnavailable } from "@/components/states/source-unavailable";
 import { loadDataset } from "@/lib/data/load";
 import { parseFilters } from "@/lib/filters";
 import { toSummary } from "@/lib/summary";
-import { filterOptions } from "@/lib/views";
+import { programmeCounts } from "@/lib/views";
 
 export const metadata: Metadata = {
-  title: "Search internships",
-  description: "Search Global Talent internships in Sri Lanka by start month, category, duration and entity.",
+  title: "Search opportunities",
+  description: "Search Global Talent internships and Global Teacher roles in Sri Lanka by start month, work field, duration and entity.",
 };
 
 export default async function OpportunitiesPage({ searchParams }: PageProps<"/opportunities">) {
@@ -22,9 +22,14 @@ export default async function OpportunitiesPage({ searchParams }: PageProps<"/op
     <>
       {dataset.isSample && <SampleNotice />}
       <div className="container-page py-8 sm:py-10">
-        <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Internships" }]} />
-        <h1 className="mt-6 mb-8 text-4xl font-semibold text-ink">Search internships</h1>
-        <OpportunityExplorer opportunities={dataset.opportunities.map(toSummary)} options={filterOptions(dataset)} initialFilters={parseFilters(params)} />
+        <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Opportunities" }]} />
+        <h1 className="mt-6 mb-8 text-4xl font-semibold text-ink">Search opportunities</h1>
+        <OpportunityExplorer
+          opportunities={dataset.opportunities.map(toSummary)}
+          entities={dataset.entities}
+          programmeCounts={programmeCounts(dataset)}
+          initialFilters={parseFilters(params)}
+        />
       </div>
     </>
   );

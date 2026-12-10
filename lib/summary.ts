@@ -1,8 +1,9 @@
-import type { Entity, ISODate, LogisticsKey, Opportunity, Salary, Slot, WorkField } from "@/types/domain";
+import type { Entity, ISODate, LogisticsKey, Opportunity, Programme, Salary, Slot, WorkField } from "@/types/domain";
 
 /** The slim card model sent to the browser for searching; full details stay on the server. */
 export interface OpportunitySummary {
   id: string;
+  programme: Programme;
   title: string;
   workField: WorkField;
   companyName: string;
@@ -19,6 +20,7 @@ export interface OpportunitySummary {
 export function toSummary(o: Opportunity): OpportunitySummary {
   return {
     id: o.id,
+    programme: o.programme,
     title: o.title,
     workField: o.workField,
     companyName: o.company.name,

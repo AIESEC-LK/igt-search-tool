@@ -1,5 +1,5 @@
 {
-  "_help": "Contacts and testimonials shown on the site. Edit this file to change them; no code changes are needed. Leave a value as null when it isn't known yet (the site shows 'Not added yet' or hides it). Entity codes: CC, CN, CS, Kandy, NSBM, SLIIT, USJ. Phone numbers with country code, e.g. +94 77 123 4567. Telegram as a username, e.g. @name.",
+  "_help": "Contacts and testimonials shown on the site. Edit this file to change them; no code changes are needed. Leave a value as null when it isn't known yet (the site shows 'Not added yet' or hides it). Entity codes: CC, CN, CS, Kandy, Ruhuna, SLIIT, USJ. Phone numbers with country code, e.g. +94 77 123 4567. Telegram as a username, e.g. @name.",
   "mcvp": {
     "role": "MCVP iGT",
     "name": null,
@@ -12,7 +12,7 @@
     { "entity": "CN", "name": null, "email": null, "whatsapp": null },
     { "entity": "CS", "name": null, "email": null, "whatsapp": null },
     { "entity": "Kandy", "name": null, "email": null, "whatsapp": null },
-    { "entity": "NSBM", "name": null, "email": null, "whatsapp": null },
+    { "entity": "Ruhuna", "name": null, "email": null, "whatsapp": null },
     { "entity": "SLIIT", "name": null, "email": null, "whatsapp": null },
     { "entity": "USJ", "name": null, "email": null, "whatsapp": null }
   ],
