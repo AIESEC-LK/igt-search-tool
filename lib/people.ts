@@ -20,8 +20,8 @@ const entityCode = z
   .nullish()
   .refine((code) => !code || code.toUpperCase() in IGT_ENTITIES, { message: "Unknown entity code; use one of the 7 iGT entities" });
 
-/** Each entity's contact on the site: the LCVP iGT for Marketing & International Relations. */
-const LCVP_ROLE = "LCVP iGT M&IR";
+/** Shown when the contacts file gives no position; the file normally uses the contact sheet's own wording. */
+const LCVP_ROLE = "LCVP iGT";
 
 const testimonialSchema = z.object({
   name: z.string().trim().min(1),
@@ -71,7 +71,7 @@ const samples = z.array(testimonialSchema).parse(sampleTestimonials.testimonials
 
 export const MCVP: Person = parsed.mcvp;
 
-/** One LCVP iGT M&IR per entity, by entity name; entities missing from the file get an empty entry. */
+/** One LCVP iGT contact per entity, by entity name; entities missing from the file get an empty entry. */
 export const ENTITY_CONTACTS: EntityContact[] = Object.keys(IGT_ENTITIES)
   .map((key) => {
     const entity = entityFromInfo(key);
